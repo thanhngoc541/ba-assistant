@@ -28,6 +28,7 @@ First match wins:
   INDEX.md         one line per source; read at session start. Rewrite it whenever sources.json changes
   config.json      flat key/value settings: jira_site, jira_project, slack_channel, digest_time, sync_schedule, sync_cron, sync_notify, sync_max_age_days, last_auto_sync, ...
   sync-log.md      results of automatic sync runs, newest 30
+  custom/          the team's own instructions and templates (see `customization.md`)
   briefs/<id>.md   one brief per source
   cache/<id>/      local copy of a GitHub source
   drafts/, digests/
@@ -75,6 +76,7 @@ The last two lines are type-specific: `repo` / `ref` / `subpath` for `github` (r
 | `BA check [id]` | Recompute each fingerprint and compare with the stored one: equal = unchanged, different = changed. Set `checked_at` |
 | `BA fetch <id>` | First time: `git clone --depth 1 [--branch <ref>] https://github.com/<repo>.git <BA home>/cache/<id>`. Later: in that folder `git fetch --depth 1 origin <ref or HEAD>` then `git reset --hard FETCH_HEAD` |
 | `BA config [key=value]` | Read or edit `config.json` |
+| `BA custom` | List which of `instructions.md`, `ticket-standard.md`, `brief-template.md`, `digest-template.md`, `impact-template.md` exist in `<BA home>/custom/` |
 | `BA doctor` | Run the checks yourself: `git --version`; `gh auth status` (or a GitHub connector answers); the BA home is writable. Then list which connections the registered sources and settings depend on: `github` → GitHub, `confluence` or `jira_project` → Atlassian, `gdoc` → Google Drive, `artifact` → artifacts, `slack_channel` → Slack, `digest_time` → scheduled tasks |
 
 ### Fingerprints by hand

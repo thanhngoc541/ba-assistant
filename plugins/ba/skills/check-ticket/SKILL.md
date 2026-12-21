@@ -10,7 +10,9 @@ Input: `$ARGUMENTS` (one or more issue keys, a JQL query, or pasted ticket text)
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
-Checklist: `ticket-standard.md` in the BA home if it exists (`BA home`), otherwise `${CLAUDE_PLUGIN_ROOT}/references/ticket-standard.md`.
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
+Checklist: `<BA home>/custom/ticket-standard.md` if it exists (else `ticket-standard.md` in the BA home), otherwise `${CLAUDE_PLUGIN_ROOT}/references/ticket-standard.md`.
 
 ## Steps
 

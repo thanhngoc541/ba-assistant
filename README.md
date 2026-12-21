@@ -72,6 +72,7 @@ Your library in `~/.ba-assistant` is kept when the plugin is removed.
 | `/ba:check-rules <topic or KEY>` | Lists business rules, checks a ticket or scenario against them, finds conflicts between documents and with the code |
 | `/ba:impact <change>` | Impact analysis: which rules, documents, open tickets and code areas a change affects, and what to do about each |
 | `/ba:daily-digest` | Summarises yesterday's Jira changes and drafts or posts them to Slack |
+| `/ba:customize` | Changes the language, team rules, ticket template, default Jira fields, digest and report layouts |
 | `/ba:help` | Shows the state of your library and schedules, the commands, and a suggested next step |
 
 You can also just ask in plain words ("is WPB-123 ready?", "add this Confluence page as a reference"): Claude picks the matching skill.
@@ -113,9 +114,23 @@ A source is added only after Claude has actually read content from it. If it can
 
 `/ba:setup` shows you a sample digest, then creates a scheduled task (weekdays 08:00, your local time) that runs `/ba:daily-digest --post`. A schedule that runs on your computer needs the Claude app open and the computer awake at that time. Turn it off with `/ba:setup digest off`.
 
-## Your team's ticket template
+## Customize it
 
-Save your own template and definition of ready as `ticket-standard.md` in the library folder. It replaces the built-in one in [plugins/ba/references/ticket-standard.md](plugins/ba/references/ticket-standard.md).
+`/ba:customize` shows what can be changed and changes it for you in conversation, for example "always write in Vietnamese", "use our definition of ready", "add the label `ba-reviewed` to every ticket", "put blockers first in the digest".
+
+| You can change | How it is stored |
+|---|---|
+| Reply language, team rules, terminology, naming conventions | `custom/instructions.md` and the `language` setting |
+| Ticket template and definition of ready | `custom/ticket-standard.md` |
+| Default issue type, labels, components, summary prefix | settings |
+| Brief template | `custom/brief-template.md` |
+| Digest layout and Jira filter | `custom/digest-template.md`, `digest_jql` |
+| Impact report layout | `custom/impact-template.md` |
+| Sync schedule, stale-source threshold, digest time and channel | settings (`/ba:setup`) |
+
+Customizations live in the library folder, not in the plugin, so plugin updates never overwrite them; in a shared `.ba` folder they apply to the whole team. `/ba:customize reset <item>` goes back to the default.
+
+Some things cannot be customized away: Jira and Slack are only changed after you approve, sources must really be read before they are added, and nothing is invented. Full list: [plugins/ba/references/customization.md](plugins/ba/references/customization.md).
 
 ## Privacy
 

@@ -117,6 +117,20 @@ class BaTest(unittest.TestCase):
         names = {c["name"] for c in d["local_checks"]}
         self.assertTrue({"python", "git", "github-cli", "library-folder"} <= names)
 
+    def test_custom(self):
+        c = self.js("custom")
+        self.assertFalse(any(f["customized"] for f in c["files"]))
+        os.makedirs(os.path.join(self.home, "custom"))
+        with open(os.path.join(self.home, "custom", "instructions.md"), "w", encoding="utf-8") as f:
+            f.write("- Write in Vietnamese\n")
+        self.js("config", "language=vi")
+        c = self.js("custom")
+        self.assertTrue([f for f in c["files"] if f["file"] == "instructions.md"][0]["customized"])
+        self.js("add", self.doc, "--title", "Doc")
+        ctx = self.ba("context").stdout
+        self.assertIn("Team instructions", ctx)
+        self.assertIn("Language for BA output: vi", ctx)
+
     def test_unknown_id(self):
         self.assertNotEqual(self.ba("show", "nope", ok=False).returncode, 0)
 

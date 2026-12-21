@@ -388,8 +388,8 @@ def cmd_doctor(a):
         checks.append({"name": name, "ok": ok, "detail": detail, "fix": fix})
 
     v = sys.version_info
-    add("python", v >= (3, 8), f"Python {v.major}.{v.minor}.{v.micro}",
-        "" if v >= (3, 8) else "Optional: install Python 3.8 or newer")
+    add("python", v >= (3, 10), f"Python {v.major}.{v.minor}.{v.micro}",
+        "" if v >= (3, 10) else "Optional: install Python 3.10 or newer")
     if shutil.which("git"):
         add("git", True, run(["git", "--version"]))
     else:
@@ -434,6 +434,23 @@ def cmd_doctor(a):
                  "Anything listed in connections_in_use that does not work is a blocker (show it as a failed item)."})
 
 
+CUSTOM_FILES = ["instructions.md", "ticket-standard.md", "brief-template.md",
+                "digest-template.md", "impact-template.md"]
+
+
+def cmd_custom(a):
+    """List the customization files and whether each one exists."""
+    items = []
+    for name in CUSTOM_FILES:
+        full = path("custom", name)
+        legacy = path(name) if name == "ticket-standard.md" else ""
+        exists = os.path.isfile(full)
+        if not exists and legacy and os.path.isfile(legacy):
+            full, exists = legacy, True
+        items.append({"file": name, "customized": exists, "path": full})
+    out({"custom_dir": path("custom"), "files": items, "settings": load("config.json", {})})
+
+
 def cmd_context(a):
     """Short summary for the SessionStart hook. Prints nothing when there are no sources."""
     srcs = registry()["sources"]
@@ -461,6 +478,10 @@ def cmd_context(a):
               f"log: {path('sync-log.md')})")
     if cfg.get("jira_project"):
         print(f"Default Jira project: {cfg['jira_project']}")
+    if os.path.isfile(path("custom", "instructions.md")):
+        print(f"Team instructions for BA work: {path('custom', 'instructions.md')} (read before any BA task)")
+    if cfg.get("language"):
+        print(f"Language for BA output: {cfg['language']}")
 
 
 def main():
@@ -512,6 +533,9 @@ def main():
     s = sub.add_parser("config", help="show or set settings: config [key=value ...]")
     s.add_argument("pairs", nargs="*")
     s.set_defaults(fn=cmd_config)
+
+    s = sub.add_parser("custom", help="list customization files and settings")
+    s.set_defaults(fn=cmd_custom)
 
     s = sub.add_parser("doctor", help="check local tools and which connections the library needs")
     s.set_defaults(fn=cmd_doctor)

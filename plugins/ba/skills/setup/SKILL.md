@@ -10,6 +10,8 @@ Input: `$ARGUMENTS` (`check` = only the connection report; `sync [interval]` = o
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 ## 1. Connection checklist
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/connections.md`: it holds the checklist, how to check each connection, and the install steps for each one.
@@ -33,7 +35,7 @@ Show the current settings (`BA config`) and ask only for what is missing or what
 - **Jira site and project**: list the projects the BA can see and let them choose. `BA config jira_site=<site> jira_project=<KEY[,KEY2]>`
 - **Slack channel** for the digest: find it by name with the Slack connector and confirm the exact channel. `BA config slack_channel=<#name or id>`
 - **Library location**: `BA home`. Personal by default (`~/.ba-assistant`). For a library shared with the team through git, run `BA home --init-local` in the project folder.
-- **Ticket standard** (optional): the team's own template/checklist can be saved as `ticket-standard.md` in the BA home; it then replaces the built-in one.
+- **Customization** (optional): language, team rules, the ticket template and definition of ready, default Jira fields and the digest layout can all be changed with `/ba:customize`.
 
 ## 3. Daily digest at 8:00
 

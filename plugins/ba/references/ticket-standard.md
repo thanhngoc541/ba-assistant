@@ -1,6 +1,6 @@
 # Ticket standard
 
-Used by `/ba:draft-ticket` (to write) and `/ba:check-ticket` (to review). If the BA home contains `ticket-standard.md`, that file replaces this one: teams can keep their own.
+Used by `/ba:draft-ticket` (to write) and `/ba:check-ticket` (to review). A team's own version at `<BA home>/custom/ticket-standard.md` replaces this one (`/ba:customize`).
 
 ## Draft format
 

@@ -10,6 +10,8 @@ Input: `$ARGUMENTS` (a change in words, a source id whose content just changed, 
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 ## Steps
 
 1. **Pin down the change.** State it as "before → after": which rule, field, flow, role, limit or term changes, from what to what, and from when. For a source id, take it from the `## Changes` section of its brief and the source itself. For an issue key, read the ticket. If before or after is unknown, ask: an impact analysis of a vague change is guesswork.
@@ -24,7 +26,7 @@ Input: `$ARGUMENTS` (a change in words, a source id whose content just changed, 
 
 ## Report
 
-Lead with the size of it in two sentences (e.g. "Touches 3 business rules, 2 documents and 5 open tickets; 1 conflict needs a decision").
+Use `<BA home>/custom/impact-template.md` when it exists; otherwise the layout below. Lead with the size of it in two sentences (e.g. "Touches 3 business rules, 2 documents and 5 open tickets; 1 conflict needs a decision").
 
 | Affected item | Type | Why it is affected | Action | Certainty |
 |---|---|---|---|---|

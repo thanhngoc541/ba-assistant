@@ -10,6 +10,8 @@ Input: `$ARGUMENTS` (a topic, an issue key, or a requirement / scenario to test)
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 ## Steps
 
 1. `BA list --json`; read the briefs' "Business rules found" sections for the topic, then confirm each relevant rule in the source itself (wording, conditions, exceptions, effective dates). Search the sources for rules the briefs missed.

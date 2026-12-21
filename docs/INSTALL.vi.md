@@ -76,7 +76,15 @@ Chạy `/ba:setup sync` để đặt lịch tự kiểm tra thay đổi: mỗi n
 
 Các lệnh khác: `/ba:help` để xem tổng quan và gợi ý bước tiếp theo; `/ba:impact <thay đổi>` để xem một thay đổi ảnh hưởng tới rule, tài liệu và ticket nào.
 
-## 7. Bản tin Jira lúc 8:00
+## 7. Tùy chỉnh
+
+Chạy `/ba:customize` rồi nói điều bạn muốn, ví dụ: "luôn viết bằng tiếng Việt", "dùng definition of ready của team mình", "thêm label `ba-reviewed` vào mọi ticket", "đưa mục blocker lên đầu bản tin".
+
+Tùy chỉnh được: ngôn ngữ, quy ước và thuật ngữ của team, mẫu ticket và definition of ready, các field Jira mặc định (loại issue, label, component, tiền tố tiêu đề), mẫu bản tóm tắt tài liệu, bố cục bản tin và báo cáo impact. Tùy chỉnh được lưu trong thư mục thư viện nên không bị mất khi cập nhật plugin. Quay về mặc định: `/ba:customize reset <mục>`.
+
+Không tùy chỉnh được: plugin luôn hỏi bạn trước khi tạo/sửa ticket Jira hay gửi Slack, và không bịa thông tin.
+
+## 8. Bản tin Jira lúc 8:00
 
 Chạy `/ba:setup digest`. Plugin cho bạn xem bản tin mẫu, hỏi channel và giờ, rồi mới tạo lịch. Tắt: `/ba:setup digest off`.
 

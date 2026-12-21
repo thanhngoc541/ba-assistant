@@ -10,7 +10,9 @@ Requirement: `$ARGUMENTS` (text, a pasted note, a file, or a link). If empty, as
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
-Ticket format and checklist: `ticket-standard.md` in the BA home if it exists (`BA home`), otherwise `${CLAUDE_PLUGIN_ROOT}/references/ticket-standard.md`.
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
+Ticket format and checklist: `<BA home>/custom/ticket-standard.md` if it exists (else `ticket-standard.md` in the BA home), otherwise `${CLAUDE_PLUGIN_ROOT}/references/ticket-standard.md`.
 
 ## 1. Analyse
 
@@ -29,7 +31,7 @@ List the questions whose answers would change the ticket: scope boundaries, role
 
 ## 3. Draft
 
-Write the ticket in the format from the ticket standard. Requirements for a good draft:
+Write the ticket in the format from the ticket standard, applying the defaults from `BA config` when set (`jira_issue_type`, `jira_labels`, `jira_components`, `ticket_prefix`). Requirements for a good draft:
 
 - Every business rule cites its source. A rule that comes from the BA's answers and not from a document is marked "confirmed by BA, not yet documented".
 - Acceptance criteria are testable and cover the happy path, validation and boundaries, errors, and permissions.

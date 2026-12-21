@@ -10,6 +10,8 @@ Input: `$ARGUMENTS` (a source id, or nothing / `all` for every source; `--auto` 
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` for how each type is read and fingerprinted.
 
 ## Steps

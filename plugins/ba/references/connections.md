@@ -8,7 +8,7 @@ Used by `/ba:setup` (full checklist) and `/ba:add-source` (the one connection a 
 
 | # | Connection | Needed for | Required? | How to check |
 |---|---|---|---|---|
-| 1 | Python 3.8+ | faster, stricter library bookkeeping | No (recommended) | `python3 --version` or `python --version` |
+| 1 | Python 3.10+ | faster, stricter library bookkeeping | No (recommended) | `python3 --version` or `python --version` |
 | 2 | git | GitHub repo sources | For GitHub sources | `git --version` |
 | 3 | GitHub access | private GitHub repos, "what changed" on sync | For private repos | `BA doctor` (`gh auth status`), or a GitHub connector tool answers |
 | 4 | Atlassian (Jira + Confluence) | Confluence sources, reading/creating tickets, the digest | For Jira/Confluence features | list accessible Atlassian sites, or get the current user |

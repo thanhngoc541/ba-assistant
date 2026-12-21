@@ -10,6 +10,8 @@ Input: `$ARGUMENTS` (a link or path, optionally followed by a note about what it
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` first: it says how to reach and fingerprint each type, and what to tell the BA when access fails.
 
 ## Steps
@@ -55,7 +57,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` first: it says how to re
 
 5. **Read it.** Follow "Large sources" in `source-types.md`: index first, then the parts that matter to a BA. For a source code repository, look for business behaviour (validation, status flows, permissions, calculations, API contracts), not code style.
 
-6. **Write the brief** to the `brief_path` the script returned, following `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
+6. **Write the brief** to the `brief_path` the script returned, following `<BA home>/custom/brief-template.md` when it exists, otherwise `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
 
 7. **Report to the BA**, briefly:
    - Added: title, type, id, and that access was verified (say how: e.g. "read page v12 through the Atlassian connector").

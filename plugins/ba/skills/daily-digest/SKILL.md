@@ -10,6 +10,8 @@ Input: `$ARGUMENTS`
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 Settings come from `BA config`: `jira_project` (one key or several, comma-separated), `jira_site`, `slack_channel`, `digest_jql` (optional extra filter, e.g. a team or board), `digest_language`. Arguments override settings. If the project is not set, ask for it (or, in an unattended run, stop and report that `/ba:setup` has not been completed).
 
 ## 1. Collect
@@ -26,7 +28,7 @@ If the search fails or Jira is not connected, stop: post nothing, and report the
 
 ## 2. Write the digest
 
-Short enough to read in a minute, in Slack formatting (`*bold*`, `•` bullets, `<url|KEY>` links):
+Use `<BA home>/custom/digest-template.md` when it exists. Otherwise this layout, short enough to read in a minute, in Slack formatting (`*bold*`, `•` bullets, `<url|KEY>` links):
 
 ```
 *Jira update: <project> · <weekday, date>* (changes since <start of window>)

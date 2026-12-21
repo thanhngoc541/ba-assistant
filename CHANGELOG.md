@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Customization: `/ba:customize` and a `custom/` folder in the library for team instructions, the ticket standard, brief, digest and impact templates, plus settings for language and default Jira fields. Safety rules (approval before changing Jira or Slack, nothing invented) cannot be customized away.
+
 ## 0.4.0
 - Automatic sync: `/ba:setup sync [interval]` schedules the library to check itself (weekdays 07:30 by default, down to hourly), with a log and an optional Slack note when something changed. `/ba:sync-sources --auto` is the unattended mode it runs.
 - Stale-source reminder at the start of a session (sources not checked for more than `sync_max_age_days`, default 7).

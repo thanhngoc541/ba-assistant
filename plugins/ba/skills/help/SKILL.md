@@ -7,6 +7,8 @@ description: Show what the BA Assistant can do, the current state of the library
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
+Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
+
 Reply in the BA's language, short enough to read in a minute.
 
 1. **Where things stand.** From `BA list --json` and `BA config`, in three or four lines: how many sources are in the library and when they were last synced, the default Jira project and Slack channel if set, and whether automatic sync and the daily digest are scheduled. Do not test connections here; point to `/ba:setup check` for that.
@@ -25,6 +27,7 @@ Reply in the BA's language, short enough to read in a minute.
    | `/ba:check-rules <topic or KEY>` | list business rules, check a ticket or scenario against them |
    | `/ba:impact <change>` | see which rules, documents and tickets a change affects |
    | `/ba:daily-digest` | summarise yesterday's Jira changes for Slack |
+   | `/ba:customize` | change the language, team rules, ticket template, default Jira fields, digest layout |
 
    Add that plain language works too: "is WPB-123 ready?", "add this page as a reference".
 
