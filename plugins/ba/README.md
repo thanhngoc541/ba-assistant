@@ -12,3 +12,5 @@ Install:
 Start with `/ba:setup`, then `/ba:add-source <link or path>`.
 
 Full guide: https://github.com/thanhngoc541/ba-assistant
+
+Privacy: no server, no analytics; your library stays on your computer. Full policy: https://github.com/thanhngoc541/ba-assistant/blob/main/PRIVACY.md

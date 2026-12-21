@@ -132,7 +132,7 @@ Some things cannot be customized away: Jira and Slack are only changed after you
 
 ## Privacy
 
-The plugin sends nothing anywhere by itself. It has no server and no analytics. Your documents are read by your own Claude through your own connectors, and the library stays on your computer. If you commit a `.ba` folder, check that the briefs contain nothing confidential before pushing to a shared repository.
+The plugin sends nothing anywhere by itself. It has no server and no analytics. Your documents are read by your own Claude through your own connectors, and the library stays on your computer. If you commit a `.ba` folder, check that the briefs contain nothing confidential before pushing to a shared repository. Full policy: [PRIVACY.md](PRIVACY.md).
 
 ## Make my dream come true ✨
 

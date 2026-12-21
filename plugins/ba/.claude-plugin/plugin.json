@@ -5,6 +5,9 @@
   "author": { "name": "thanhngoc541", "url": "https://github.com/thanhngoc541" },
   "homepage": "https://github.com/thanhngoc541/ba-assistant",
   "repository": "https://github.com/thanhngoc541/ba-assistant",
+  "documentationUrl": "https://github.com/thanhngoc541/ba-assistant#readme",
+  "supportUrl": "https://github.com/thanhngoc541/ba-assistant/issues",
+  "privacyPolicyUrl": "https://github.com/thanhngoc541/ba-assistant/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": ["business-analyst", "jira", "confluence", "requirements", "slack"]
 }
