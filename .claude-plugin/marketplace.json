@@ -1,0 +1,15 @@
+{
+  "name": "ba-assistant",
+  "owner": { "name": "thanhngoc541" },
+  "metadata": {
+    "description": "Tools for business analysts working with Claude: a reference library, Jira ticket drafting and checks, and a daily Slack digest."
+  },
+  "plugins": [
+    {
+      "name": "ba",
+      "source": "./plugins/ba",
+      "description": "Business analyst assistant: add documents and references (GitHub repos, Markdown, Confluence, Google Docs, artifacts), keep them in sync, ask questions, draft and check Jira tickets, check business rules, and post a daily Jira digest to Slack.",
+      "category": "productivity"
+    }
+  ]
+}

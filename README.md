@@ -1,0 +1,85 @@
+# BA Assistant: a Claude plugin for business analysts
+
+Give Claude your project's documents once, and use them for everything a BA does every day: checking information, analysing requirements, drafting Jira tickets, checking tickets and business rules, and a morning Jira digest in Slack.
+
+## Install
+
+In Claude Code (terminal or desktop app):
+
+```
+/plugin marketplace add thanhngoc541/ba-assistant
+/plugin install ba@ba-assistant
+```
+
+Then run `/ba:setup`. It checks which connections work and walks you through the rest.
+
+Requirements: Python 3 and git. Everything else is optional and only needed for the features that use it:
+
+| For | You need |
+|---|---|
+| GitHub repo sources | `gh auth login`, or the GitHub connector |
+| Confluence sources, Jira tickets, the digest | the Atlassian connector |
+| Google Docs sources | the Google Drive connector |
+| The Slack digest | the Slack connector |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/ba:setup` | Checks connections, sets the default Jira project and Slack channel, schedules the 8:00 digest |
+| `/ba:add-source <link or path>` | Adds a document or reference, verifies Claude can read it, reads it, and writes a brief: what it is and what to do with it |
+| `/ba:sync-sources [id]` | Detects changes (new commits, new page version, edited doc), re-reads what changed, updates the brief, reports the impact |
+| `/ba:sources` | Lists the library, shows a brief, removes a source |
+| `/ba:ask <question>` | Answers from the library, with citations; says so when the documents do not answer |
+| `/ba:draft-ticket <requirement>` | Analyses a requirement, asks what must be confirmed, drafts the ticket (rules, AC, test cases), then offers a **Create in Jira** button |
+| `/ba:check-ticket <KEY>` | Readiness review: enough data, AC, test cases, rules matching the documents; gives ready-to-paste fixes |
+| `/ba:check-rules <topic or KEY>` | Lists business rules, checks a ticket or scenario against them, finds conflicts between documents and with the code |
+| `/ba:daily-digest` | Summarises yesterday's Jira changes and drafts or posts them to Slack |
+
+You can also just ask in plain words ("is WPB-123 ready?", "add this Confluence page as a reference"): Claude picks the matching skill.
+
+## What you can add as a source
+
+- A GitHub repository: a docs repo, or a source code repo (optionally one branch or folder: `github.com/org/repo/tree/main/docs`)
+- A Markdown file, any other local file, or a folder
+- A Confluence page
+- A Google Doc, Sheet or Slides file
+- A Claude artifact
+- Any public web page
+
+```
+/ba:add-source https://github.com/acme/product-docs  product specs, source of truth for rules
+/ba:add-source https://acme.atlassian.net/wiki/spaces/PRD/pages/123456/Checkout
+/ba:add-source ./docs/pricing-rules.md
+```
+
+A source is added only after Claude has actually read content from it. If it cannot, you are told why and how to fix it; nothing is guessed.
+
+## How it works
+
+- **Library.** The list of sources, a version marker for each, and one brief per source are stored in `~/.ba-assistant` (or in a `.ba` folder in your project if you create one with `/ba:setup`, so the team can share it through git). The documents themselves stay where they are; GitHub repos get a local read-only copy for searching.
+- **Change detection.** GitHub: commit SHA. Files and web pages: content hash. Confluence: page version. Google Docs: modified time. Artifacts: version id.
+- **Every session.** A small hook tells Claude which sources exist, so it knows to use them without being reminded.
+- **Jira and Slack are never changed silently.** Tickets are created, commented on or updated only after you click or say yes for that specific ticket. The digest posts only to the channel you approved in setup.
+
+## Daily digest at 8:00
+
+`/ba:setup` shows you a sample digest, then creates a scheduled task (weekdays 08:00, your local time) that runs `/ba:daily-digest --post`. A schedule that runs on your computer needs the Claude app open and the computer awake at that time. Turn it off with `/ba:setup digest off`.
+
+## Your team's ticket template
+
+Save your own template and definition of ready as `ticket-standard.md` in the library folder. It replaces the built-in one in [plugins/ba/references/ticket-standard.md](plugins/ba/references/ticket-standard.md).
+
+## Privacy
+
+The plugin sends nothing anywhere by itself. It has no server and no analytics. Your documents are read by your own Claude through your own connectors, and the library stays on your computer. If you commit a `.ba` folder, check that the briefs contain nothing confidential before pushing to a shared repository.
+
+## Support
+
+If this plugin saves you time, you can support it here: [paypal.me/claudePlugin](https://paypal.me/claudePlugin)
+
+Issues and pull requests are welcome.
+
+## License
+
+[MIT](LICENSE)
