@@ -8,7 +8,7 @@ argument-hint: "<link or path> [what it is for]"
 
 Input: `$ARGUMENTS` (a link or path, optionally followed by a note about what it is for). If it is empty, ask for the link or path. Several links at once are fine: handle them one by one and report all of them together.
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
+`BA <operation>` names a library operation described in `${CLAUDE_PLUGIN_ROOT}/references/library.md`. There is no script: do each one yourself with your file tools and shell, as that file says. Do its "Before every BA task" steps first.
 
 Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
 
@@ -49,15 +49,15 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` first: it says how to re
    - A source that cannot be read is never a reason to guess its content.
 
 4. **Register.**
-   - `github`, `file`, `folder`, `url`: `BA add "<location>" --title "<title>" --purpose "<one line>"` (the script computes the fingerprint).
+   - `github`, `file`, `folder`, `url`: `BA add "<location>" --title "<title>" --purpose "<one line>"`. Compute the fingerprint as `library.md` says.
    - `confluence`, `gdoc`, `artifact`, `other`: add `--fingerprint "<version marker>"` taken from what you read (see the table in `source-types.md`).
    - Take the title from the source itself. Take the purpose from the BA's note, else write one from the content.
    - For `github`, then run `BA fetch <id>` so there is a local copy to read and search.
-   - If the script says the source is already added, switch to `/ba:sync-sources <id>` instead.
+   - If the source is already in the library (same location, branch and folder), switch to `/ba:sync-sources <id>` instead.
 
 5. **Read it.** Follow "Large sources" in `source-types.md`: index first, then the parts that matter to a BA. For a source code repository, look for business behaviour (validation, status flows, permissions, calculations, API contracts), not code style.
 
-6. **Write the brief** to the `brief_path` the script returned, following `<BA home>/custom/brief-template.md` when it exists, otherwise `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
+6. **Write the brief** to `<BA home>/briefs/<id>.md`, following `<BA home>/custom/brief-template.md` when it exists, otherwise `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
 
 7. **Report to the BA**, briefly:
    - Added: title, type, id, and that access was verified (say how: e.g. "read page v12 through the Atlassian connector").

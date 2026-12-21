@@ -6,7 +6,7 @@ Give Claude your project's documents once, and use them for everything a BA does
 
 Tiếng Việt: [docs/INSTALL.vi.md](docs/INSTALL.vi.md)
 
-**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal). git is needed to install the plugin (Claude Code downloads it from GitHub with git) and for GitHub repo sources. Python 3 is optional: with it a small helper script does the library bookkeeping; without it Claude does the same with its own file tools, a little slower.
+**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal). git is needed to install the plugin (Claude Code downloads it from GitHub with git) and for GitHub repo sources. Nothing else needs to be installed: the plugin has no scripts, and Claude keeps the library with its own file tools.
 
 **2. Install the plugin.** Type these two lines in Claude Code, one after the other:
 
@@ -20,7 +20,6 @@ Start a new session (or run `/reload-plugins`) so the commands appear.
 **3. Run `/ba:setup`.** It prints a checklist of what works and what is missing, with the steps to install each missing connection, and re-checks after you fix one:
 
 ```
-⚠️ Python: not installed            → optional, the plugin works without it
 ✅ git
 ❌ GitHub access: not signed in      → needed for private repos
 ✅ Atlassian: site acme.atlassian.net
@@ -37,7 +36,6 @@ Apart from git, nothing here is required to start. Each connection is needed onl
 | Connection | Needed for | How to install |
 |---|---|---|
 | git | installing the plugin, GitHub repo sources | macOS: `xcode-select --install`. Windows: `winget install Git.Git` |
-| Python 3 (optional) | faster, stricter library bookkeeping | macOS: comes with `xcode-select --install`. Windows: `winget install Python.Python.3.12` |
 | GitHub | private repo sources | `gh auth login` (GitHub CLI), or `/plugin install github@claude-plugins-official`, or the GitHub connector |
 | Atlassian | Confluence sources, Jira tickets, the digest | Claude app: add the Atlassian connector (see below). Terminal: `/plugin install atlassian@claude-plugins-official`, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
 | Google Drive | Google Docs / Sheets / Slides sources | Claude app: add the Google Drive connector (see below) |
@@ -98,8 +96,8 @@ A source is added only after Claude has actually read content from it. If it can
 
 - **Library.** The list of sources, a version marker for each, and one brief per source are stored in `~/.ba-assistant` (or in a `.ba` folder in your project if you create one with `/ba:setup`, so the team can share it through git). The documents themselves stay where they are; GitHub repos get a local read-only copy for searching.
 - **Change detection.** GitHub: commit SHA. Files and web pages: content hash. Confluence: page version. Google Docs: modified time. Artifacts: version id.
-- **Python is optional.** The helper script (`scripts/ba.py`) is used when Python is there. When it is not, Claude keeps the same files by hand, following [plugins/ba/references/library.md](plugins/ba/references/library.md).
-- **Every session.** A small hook tells Claude which sources exist, so it knows to use them without being reminded.
+- **No scripts, no Python.** The plugin is only instructions for Claude (skills and references). Claude keeps the library files itself, following [plugins/ba/references/library.md](plugins/ba/references/library.md).
+- **Every BA command** starts by reading the library index, your team instructions and settings, and warns you about sources that have not been checked for a while.
 - **Jira and Slack are never changed silently.** Tickets are created, commented on or updated only after you click or say yes for that specific ticket. The digest posts only to the channel you approved in setup.
 
 ## Automatic sync
@@ -108,7 +106,7 @@ A source is added only after Claude has actually read content from it. If it can
 
 - Hourly is the most frequent option: every run uses your Claude usage.
 - A schedule on your computer runs only while the Claude app is open and the computer is awake. A missed run is skipped.
-- Without a schedule, Claude is still told at the start of each session which sources have not been checked for more than 7 days.
+- Without a schedule, every `/ba:...` command still warns you about sources that have not been checked for more than 7 days.
 
 ## Daily digest at 8:00
 

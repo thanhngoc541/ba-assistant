@@ -4,7 +4,7 @@
 
 - Claude Code: tab **Code** trong app Claude desktop, hoặc lệnh `claude` trong terminal.
 - git: cần để cài plugin (Claude Code tải plugin từ GitHub bằng git) và khi thêm repo GitHub. macOS: `xcode-select --install`. Windows: `winget install Git.Git`.
-- Python 3: **không bắt buộc**. Có Python thì một script nhỏ lo việc ghi sổ thư viện (nhanh và chặt chẽ hơn); không có thì Claude tự làm việc đó bằng công cụ đọc/ghi file của nó. Muốn cài trên Windows: `winget install Python.Python.3.12`, rồi mở lại app Claude.
+- Không cần cài Python hay bất kỳ phần mềm nào khác: plugin không có script, Claude tự quản lý thư viện bằng công cụ đọc/ghi file của nó.
 
 ## 2. Cài plugin
 
@@ -22,7 +22,6 @@ Mở phiên mới (hoặc chạy `/reload-plugins`) để các lệnh `/ba:...` 
 Lệnh này in ra checklist: cái gì đã chạy, cái gì còn thiếu, kèm các bước cài cho từng connection bị thiếu. Sửa xong bạn báo lại, plugin sẽ kiểm tra lại.
 
 ```
-⚠️ Python: chưa cài                 → không bắt buộc, plugin vẫn chạy
 ✅ git
 ❌ GitHub: chưa đăng nhập            → cần cho repo private
 ✅ Atlassian: site acme.atlassian.net
@@ -72,7 +71,7 @@ Chạy `/ba:setup sync` để đặt lịch tự kiểm tra thay đổi: mỗi n
 
 - Nhanh nhất là mỗi giờ, vì mỗi lần chạy đều tốn lượt dùng Claude của bạn.
 - Lịch chạy trên máy bạn chỉ hoạt động khi app Claude đang mở và máy không ngủ. Lần bị lỡ sẽ bị bỏ qua.
-- Không đặt lịch thì đầu mỗi phiên Claude vẫn được nhắc tài liệu nào đã hơn 7 ngày chưa kiểm tra.
+- Không đặt lịch thì mỗi lệnh `/ba:...` vẫn nhắc tài liệu nào đã hơn 7 ngày chưa kiểm tra.
 
 Các lệnh khác: `/ba:help` để xem tổng quan và gợi ý bước tiếp theo; `/ba:impact <thay đổi>` để xem một thay đổi ảnh hưởng tới rule, tài liệu và ticket nào.
 

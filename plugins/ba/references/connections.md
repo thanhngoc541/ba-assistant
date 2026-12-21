@@ -2,25 +2,23 @@
 
 Used by `/ba:setup` (full checklist) and `/ba:add-source` (the one connection a new source needs).
 
-`BA doctor` checks the local tools (Python, git, GitHub CLI, library folder; without Python, run those checks yourself as described in `library.md`) and lists which connections the registered sources depend on. The connectors themselves can only be checked by you: a connector is **Working** only if one harmless read through it succeeds in this session.
+`BA doctor` (in `library.md`) checks the local tools (git, GitHub CLI, library folder) and lists which connections the registered sources depend on. The connectors themselves can only be checked by you: a connector is **Working** only if one harmless read through it succeeds in this session.
 
 ## Checklist
 
 | # | Connection | Needed for | Required? | How to check |
 |---|---|---|---|---|
-| 1 | Python 3.10+ | faster, stricter library bookkeeping | No (recommended) | `python3 --version` or `python --version` |
-| 2 | git | GitHub repo sources | For GitHub sources | `git --version` |
-| 3 | GitHub access | private GitHub repos, "what changed" on sync | For private repos | `BA doctor` (`gh auth status`), or a GitHub connector tool answers |
-| 4 | Atlassian (Jira + Confluence) | Confluence sources, reading/creating tickets, the digest | For Jira/Confluence features | list accessible Atlassian sites, or get the current user |
-| 5 | Google Drive / Docs | Google Docs, Sheets, Slides sources | For Google sources | a Drive/Docs connector tool is available and can read one file's metadata |
-| 6 | Slack | the daily digest | For the digest | look up the target channel |
-| 7 | Artifacts | Claude artifact sources | For artifact sources | an artifact read tool is available |
-| 8 | Scheduled tasks | automatic sync, the 8:00 digest | For the schedules | a scheduled-task tool is available |
+| 1 | git | GitHub repo sources | For GitHub sources | `git --version` |
+| 2 | GitHub access | private GitHub repos, "what changed" on sync | For private repos | `BA doctor` (`gh auth status`), or a GitHub connector tool answers |
+| 3 | Atlassian (Jira + Confluence) | Confluence sources, reading/creating tickets, the digest | For Jira/Confluence features | list accessible Atlassian sites, or get the current user |
+| 4 | Google Drive / Docs | Google Docs, Sheets, Slides sources | For Google sources | a Drive/Docs connector tool is available and can read one file's metadata |
+| 5 | Slack | the daily digest | For the digest | look up the target channel |
+| 6 | Artifacts | Claude artifact sources | For artifact sources | an artifact read tool is available |
+| 7 | Scheduled tasks | automatic sync, the 8:00 digest | For the schedules | a scheduled-task tool is available |
 
 Show the result to the BA as a checklist, one line each:
 
 ```
-✅ Python 3.12                        (optional: show ⚠️, never ❌, when missing)
 ✅ git
 ❌ GitHub access: not signed in      → needed for private repos
 ✅ Atlassian: site acme.atlassian.net
@@ -36,11 +34,11 @@ Use ❌ when a feature the BA has asked for or already uses depends on it (a reg
 
 Give the BA only the steps for what is missing, numbered, for the app they are using. After they say it is done, re-run the check before continuing.
 
-### Python 3 (optional) and git
-Python is not required: without it the plugin keeps the library with Claude's own file tools. Offer the install only as an improvement.
-- macOS: `xcode-select --install` gives both. Or `brew install python git`.
-- Windows: `winget install Python.Python.3.12` and `winget install Git.Git`, then restart the Claude app.
-- Linux: `sudo apt install python3 git` (or the distribution's equivalent).
+### git
+Needed for GitHub repo sources (and by Claude Code to install the plugin). Nothing else needs to be installed: the plugin has no script.
+- macOS: `xcode-select --install`, or `brew install git`.
+- Windows: `winget install Git.Git`, then restart the Claude app.
+- Linux: `sudo apt install git` (or the distribution's equivalent).
 
 ### GitHub
 Either of these is enough:

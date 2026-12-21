@@ -1,6 +1,6 @@
 # Brief template
 
-One brief per source, saved at the `brief_path` the script returns. Keep it under about 80 lines: it is a map for finding things later, not a copy of the source. Write it in the language the BA uses.
+One brief per source, saved at `<BA home>/briefs/<id>.md`. Keep it under about 80 lines: it is a map for finding things later, not a copy of the source. Write it in the language the BA uses.
 
 ```markdown
 # <Title>
