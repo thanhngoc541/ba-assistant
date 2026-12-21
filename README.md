@@ -6,7 +6,7 @@ Give Claude your project's documents once, and use them for everything a BA does
 
 Tiếng Việt: [docs/INSTALL.vi.md](docs/INSTALL.vi.md)
 
-**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal), Python 3.8+ and git. On macOS `xcode-select --install` gives you both Python and git.
+**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal). git is needed only for GitHub repo sources. Python 3 is optional: with it a small helper script does the library bookkeeping; without it Claude does the same with its own file tools, a little slower.
 
 **2. Install the plugin.** Type these two lines in Claude Code, one after the other:
 
@@ -20,7 +20,7 @@ Start a new session (or run `/reload-plugins`) so the commands appear.
 **3. Run `/ba:setup`.** It prints a checklist of what works and what is missing, with the steps to install each missing connection, and re-checks after you fix one:
 
 ```
-✅ Python 3.12
+⚠️ Python: not installed            → optional, the plugin works without it
 ✅ git
 ❌ GitHub access: not signed in      → needed for private repos
 ✅ Atlassian: site acme.atlassian.net
@@ -32,10 +32,12 @@ Start a new session (or run `/reload-plugins`) so the commands appear.
 
 ### Connections
 
-Only Python and git are required. Each of the others is needed only for the features that use it:
+Nothing here is required to start. Each connection is needed only for the features that use it:
 
 | Connection | Needed for | How to install |
 |---|---|---|
+| git | GitHub repo sources | macOS: `xcode-select --install`. Windows: `winget install Git.Git` |
+| Python 3 (optional) | faster, stricter library bookkeeping | macOS: comes with `xcode-select --install`. Windows: `winget install Python.Python.3.12` |
 | GitHub | private repo sources | `gh auth login` (GitHub CLI), or `/plugin install github@claude-plugins-official`, or the GitHub connector |
 | Atlassian | Confluence sources, Jira tickets, the digest | Claude app: add the Atlassian connector (see below). Terminal: `/plugin install atlassian@claude-plugins-official`, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
 | Google Drive | Google Docs / Sheets / Slides sources | Claude app: add the Google Drive connector (see below) |
@@ -93,6 +95,7 @@ A source is added only after Claude has actually read content from it. If it can
 
 - **Library.** The list of sources, a version marker for each, and one brief per source are stored in `~/.ba-assistant` (or in a `.ba` folder in your project if you create one with `/ba:setup`, so the team can share it through git). The documents themselves stay where they are; GitHub repos get a local read-only copy for searching.
 - **Change detection.** GitHub: commit SHA. Files and web pages: content hash. Confluence: page version. Google Docs: modified time. Artifacts: version id.
+- **Python is optional.** The helper script (`scripts/ba.py`) is used when Python is there. When it is not, Claude keeps the same files by hand, following [plugins/ba/references/library.md](plugins/ba/references/library.md).
 - **Every session.** A small hook tells Claude which sources exist, so it knows to use them without being reminded.
 - **Jira and Slack are never changed silently.** Tickets are created, commented on or updated only after you click or say yes for that specific ticket. The digest posts only to the channel you approved in setup.
 
@@ -108,11 +111,25 @@ Save your own template and definition of ready as `ticket-standard.md` in the li
 
 The plugin sends nothing anywhere by itself. It has no server and no analytics. Your documents are read by your own Claude through your own connectors, and the library stays on your computer. If you commit a `.ba` folder, check that the briefs contain nothing confidential before pushing to a shared repository.
 
-## Support
+## Make my dream come true ✨
 
-If this plugin saves you time, you can support it here: [paypal.me/claudePlugin](https://paypal.me/claudePlugin)
+I build this plugin in my free time and it is free for everyone. If it saves you time, you can help make my dream come true. Pick your rank:
 
-Issues and pull requests are welcome.
+| Rank | Gift | What it means |
+|---|---|---|
+| 🥉 Bronze | [$1](https://paypal.me/claudePlugin/1USD) | "Thanks, it works." |
+| 🥈 Silver | [$10](https://paypal.me/claudePlugin/10USD) | "It saved me an afternoon." |
+| 🥇 Gold | [$100](https://paypal.me/claudePlugin/100USD) | "It saved my sprint." |
+| 💠 Platinum | [$1,000](https://paypal.me/claudePlugin/1000USD) | "My whole team uses it." |
+| 💎 Diamond | [$10,000](https://paypal.me/claudePlugin/10000USD) | "It changed how we work." |
+| 👑 Legend | [$100,000](https://paypal.me/claudePlugin) | "Name a feature after me." |
+| 🌌 Dream Maker | [$10,000,000,000](https://paypal.me/claudePlugin) | The dream comes true. I retire and maintain this plugin forever. |
+
+Any other amount: [paypal.me/claudePlugin](https://paypal.me/claudePlugin)
+
+Every rank gets the same plugin and the same support: the ranks are a thank-you, not a paywall. If you would like your name and rank in the supporters list, open an issue after your gift and say how you want to be shown.
+
+Issues and pull requests are welcome too, and they are free.
 
 ## License
 

@@ -8,7 +8,7 @@ argument-hint: "[--post] [project key] [#channel]"
 
 Input: `$ARGUMENTS`
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 Settings come from `BA config`: `jira_project` (one key or several, comma-separated), `jira_site`, `slack_channel`, `digest_jql` (optional extra filter, e.g. a team or board), `digest_language`. Arguments override settings. If the project is not set, ask for it (or, in an unattended run, stop and report that `/ba:setup` has not been completed).
 

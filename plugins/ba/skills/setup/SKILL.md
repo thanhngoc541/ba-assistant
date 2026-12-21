@@ -8,13 +8,13 @@ argument-hint: "[check | digest | digest off]"
 
 Input: `$ARGUMENTS` (`check` = only the connection report; `digest` = only the daily digest schedule; `digest off` = remove the schedule; empty = everything).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 ## 1. Connection checklist
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/connections.md`: it holds the checklist, how to check each connection, and the install steps for each one.
 
-1. Run `BA doctor`. It checks Python, git, the GitHub CLI and the library folder, and lists `connections_in_use`: the connections that registered sources and saved settings depend on.
+1. Run `BA doctor`. It checks Python, git, the GitHub CLI and the library folder, and lists `connections_in_use`: the connections that registered sources and saved settings depend on. If Python is not installed, run the same checks yourself ("BA doctor" in `${CLAUDE_PLUGIN_ROOT}/references/library.md`) and show Python as ⚠️ optional, never as ❌.
 2. Check each connector yourself with one harmless read (Atlassian, Google Drive, Slack, artifacts, scheduled tasks). A connector counts as working only if that read succeeds now.
 3. Show the BA the checklist in the format from `connections.md` (✅ working, ❌ missing and needed, ⚠️ not connected but not needed yet), with what each missing one is needed for.
 4. **For every ❌, give the numbered install steps** from `connections.md` for the app the BA is using (desktop/web app or terminal). For ⚠️ items, give one line and offer the steps if they want them.
@@ -24,7 +24,7 @@ With `check` as the argument, stop after showing the checklist and the install s
 
 The BA signs in themselves, in the sign-in window. Never ask for a password, API token or code in chat. Do not run install commands without asking first.
 
-Only what is connected is needed for the features that use it: the library and Q&A over local files and public repos work with Python and git alone.
+Only what is connected is needed for the features that use it: the library and Q&A over local files work with nothing installed, and public GitHub repos need only git.
 
 ## 2. Defaults
 

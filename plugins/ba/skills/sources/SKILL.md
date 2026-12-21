@@ -8,7 +8,7 @@ argument-hint: "[source id | remove <id>]"
 
 Input: `$ARGUMENTS`
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 - **No argument:** run `BA list --json` and show a table: id, type, title, purpose, last synced. Flag sources not synced for more than 14 days and suggest `/ba:sync-sources`. If the library is empty, explain `/ba:add-source <link or path>` with one example per type (GitHub repo, Markdown file, Confluence page, Google Doc, artifact).
 - **A source id:** `BA show <id>`, then show its brief (`brief_path`) as it is.

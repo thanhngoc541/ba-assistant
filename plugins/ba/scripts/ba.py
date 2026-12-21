@@ -76,6 +76,30 @@ def save(name, data):
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
     os.replace(tmp, path(name))
+    if name == "sources.json":
+        write_index(data["sources"])
+
+
+def index_lines(srcs):
+    lines = [f"BA Assistant: {len(srcs)} reference source(s) registered in {HOME}. "
+             "For business/requirement questions, read the brief first, then the source itself "
+             "(skills: /ba:ask, /ba:draft-ticket, /ba:check-ticket, /ba:check-rules, /ba:sync-sources)."]
+    for s in srcs[:30]:
+        purpose = f" - {s['purpose']}" if s.get("purpose") else ""
+        lines.append(f"- {s['id']} [{s['type']}] {s['title']}{purpose} (brief: {path(s['brief'])})")
+    if len(srcs) > 30:
+        lines.append(f"- ... and {len(srcs) - 30} more: see sources.json")
+    return lines
+
+
+def write_index(srcs):
+    """Plain-text copy of the registry, so the session-start hook works without Python."""
+    if not srcs:
+        if os.path.exists(path("INDEX.md")):
+            os.remove(path("INDEX.md"))
+        return
+    with open(path("INDEX.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(index_lines(srcs)) + "\n")
 
 
 def registry():
@@ -364,7 +388,8 @@ def cmd_doctor(a):
         checks.append({"name": name, "ok": ok, "detail": detail, "fix": fix})
 
     v = sys.version_info
-    add("python", v >= (3, 8), f"Python {v.major}.{v.minor}.{v.micro}", "Install Python 3.8 or newer")
+    add("python", v >= (3, 8), f"Python {v.major}.{v.minor}.{v.micro}",
+        "" if v >= (3, 8) else "Optional: install Python 3.8 or newer")
     if shutil.which("git"):
         add("git", True, run(["git", "--version"]))
     else:
@@ -417,14 +442,7 @@ def cmd_context(a):
                   "(it checks connections and explains how to install the missing ones).")
         return
     cfg = load("config.json", {})
-    print(f"BA Assistant: {len(srcs)} reference source(s) registered in {HOME}. "
-          "For business/requirement questions, read the brief first, then the source itself "
-          "(skills: /ba:ask, /ba:draft-ticket, /ba:check-ticket, /ba:check-rules, /ba:sync-sources).")
-    for s in srcs[:30]:
-        purpose = f" - {s['purpose']}" if s.get("purpose") else ""
-        print(f"- {s['id']} [{s['type']}] {s['title']}{purpose} (brief: {path(s['brief'])})")
-    if len(srcs) > 30:
-        print(f"- ... and {len(srcs) - 30} more: run ba.py list")
+    print("\n".join(index_lines(srcs)))
     if cfg.get("jira_project"):
         print(f"Default Jira project: {cfg['jira_project']}")
 

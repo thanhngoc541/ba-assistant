@@ -8,7 +8,7 @@ argument-hint: "[source id | all]"
 
 Input: `$ARGUMENTS` (a source id, or nothing / `all` for every source).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` for how each type is read and fingerprinted.
 

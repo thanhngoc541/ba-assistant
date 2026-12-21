@@ -8,7 +8,7 @@ argument-hint: "<link or path> [what it is for]"
 
 Input: `$ARGUMENTS` (a link or path, optionally followed by a note about what it is for). If it is empty, ask for the link or path. Several links at once are fine: handle them one by one and report all of them together.
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` first: it says how to reach and fingerprint each type, and what to tell the BA when access fails.
 

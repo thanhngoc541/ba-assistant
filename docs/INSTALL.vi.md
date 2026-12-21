@@ -3,9 +3,8 @@
 ## 1. Chuẩn bị
 
 - Claude Code: tab **Code** trong app Claude desktop, hoặc lệnh `claude` trong terminal.
-- Python 3.8 trở lên và git.
-  - macOS: chạy `xcode-select --install` là có cả hai.
-  - Windows: `winget install Python.Python.3.12` và `winget install Git.Git`, sau đó mở lại app Claude.
+- git: chỉ cần khi thêm repo GitHub. macOS: `xcode-select --install`. Windows: `winget install Git.Git`.
+- Python 3: **không bắt buộc**. Có Python thì một script nhỏ lo việc ghi sổ thư viện (nhanh và chặt chẽ hơn); không có thì Claude tự làm việc đó bằng công cụ đọc/ghi file của nó. Muốn cài trên Windows: `winget install Python.Python.3.12`, rồi mở lại app Claude.
 
 ## 2. Cài plugin
 
@@ -23,7 +22,7 @@ Mở phiên mới (hoặc chạy `/reload-plugins`) để các lệnh `/ba:...` 
 Lệnh này in ra checklist: cái gì đã chạy, cái gì còn thiếu, kèm các bước cài cho từng connection bị thiếu. Sửa xong bạn báo lại, plugin sẽ kiểm tra lại.
 
 ```
-✅ Python 3.12
+⚠️ Python: chưa cài                 → không bắt buộc, plugin vẫn chạy
 ✅ git
 ❌ GitHub: chưa đăng nhập            → cần cho repo private
 ✅ Atlassian: site acme.atlassian.net
@@ -38,7 +37,7 @@ Xem lại checklist bất cứ lúc nào: `/ba:setup check`.
 
 ## 4. Các connection
 
-Chỉ Python và git là bắt buộc. Những cái còn lại chỉ cần khi bạn dùng tính năng tương ứng.
+Không có gì bắt buộc để bắt đầu. Mỗi connection chỉ cần khi bạn dùng tính năng tương ứng.
 
 | Connection | Dùng cho | Cách cài |
 |---|---|---|

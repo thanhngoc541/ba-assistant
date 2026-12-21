@@ -8,7 +8,7 @@ argument-hint: "<ISSUE-KEY ... | JQL | pasted ticket text>"
 
 Input: `$ARGUMENTS` (one or more issue keys, a JQL query, or pasted ticket text).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
+`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
 Checklist: `ticket-standard.md` in the BA home if it exists (`BA home`), otherwise `${CLAUDE_PLUGIN_ROOT}/references/ticket-standard.md`.
 

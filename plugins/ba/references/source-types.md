@@ -1,6 +1,6 @@
 # Source types: how to reach, read and fingerprint each one
 
-`BA` below means `python3 "<plugin root>/scripts/ba.py"`. Run `BA detect "<link or path>"` to classify a location.
+`BA` below means the helper script, `python3 "<plugin root>/scripts/ba.py"` (or `python`); without Python, do the same by hand as described in `library.md`. Run `BA detect "<link or path>"` to classify a location.
 
 A source only counts as accessible when you have actually read real content from it in this session. A page title, a login screen, a 403/404 or an empty result is not access.
 
