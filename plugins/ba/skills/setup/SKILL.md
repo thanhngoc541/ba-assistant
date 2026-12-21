@@ -10,29 +10,21 @@ Input: `$ARGUMENTS` (`check` = only the connection report; `digest` = only the d
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"`
 
-## 1. Connection report
+## 1. Connection checklist
 
-Test each connection with one harmless read, and report a table: connection, status (Working / Not connected / Error), what it is needed for, how to fix.
+Read `${CLAUDE_PLUGIN_ROOT}/references/connections.md`: it holds the checklist, how to check each connection, and the install steps for each one.
 
-| Connection | Test | Needed for |
-|---|---|---|
-| Python 3 | `BA home` runs | the library itself |
-| GitHub | `gh auth status` (or the GitHub connector) | GitHub repo sources |
-| Atlassian (Jira + Confluence) | list accessible sites / current user | Confluence sources, tickets, digest |
-| Google Drive / Docs | a connector tool is available | Google Docs sources |
-| Slack | a connector tool is available; look up the channel | daily digest |
-| Artifacts | an artifact read tool is available | artifact sources |
-| Scheduler | a scheduled-task tool is available | the 8:00 digest |
+1. Run `BA doctor`. It checks Python, git, the GitHub CLI and the library folder, and lists `connections_in_use`: the connections that registered sources and saved settings depend on.
+2. Check each connector yourself with one harmless read (Atlassian, Google Drive, Slack, artifacts, scheduled tasks). A connector counts as working only if that read succeeds now.
+3. Show the BA the checklist in the format from `connections.md` (✅ working, ❌ missing and needed, ⚠️ not connected but not needed yet), with what each missing one is needed for.
+4. **For every ❌, give the numbered install steps** from `connections.md` for the app the BA is using (desktop/web app or terminal). For ⚠️ items, give one line and offer the steps if they want them.
+5. Ask the BA to say when a step is done, then re-check that connection and update the checklist. Repeat until the ❌ items are fixed or the BA chooses to skip them; say which features stay unavailable for each skipped one.
 
-How to fix a missing one:
+With `check` as the argument, stop after showing the checklist and the install steps.
 
-- Claude desktop / web: Settings → Connectors → add Atlassian, Slack, Google Drive, GitHub, then sign in.
-- Claude Code in a terminal, e.g. `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in. GitHub: `gh auth login`.
-- If the organization manages connectors, the BA asks their admin.
+The BA signs in themselves, in the sign-in window. Never ask for a password, API token or code in chat. Do not run install commands without asking first.
 
-Signing in is always done by the BA in the sign-in window. Never ask for a password, API token or code in chat.
-
-Only what is connected is needed for the features that use it: the library and Q&A work with nothing but the sources themselves.
+Only what is connected is needed for the features that use it: the library and Q&A over local files and public repos work with Python and git alone.
 
 ## 2. Defaults
 

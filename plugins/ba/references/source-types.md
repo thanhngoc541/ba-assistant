@@ -16,12 +16,10 @@ A source only counts as accessible when you have actually read real content from
 
 ## When a source cannot be reached
 
-Do not register it. Tell the BA plainly what failed and the one step that fixes it:
+Do not register it. Work out which case it is and tell the BA plainly:
 
-- **GitHub private repo**: run `gh auth login` in a terminal (or install the GitHub connector), with an account that can see the repo.
-- **Confluence / Jira**: connect the Atlassian connector (Settings → Connectors in the Claude app, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` in a terminal), then sign in with an account that can open the page.
-- **Google Docs**: connect the Google Drive connector, and make sure the file is shared with the signed-in Google account.
-- **Artifact**: it must be the BA's own or shared with them in their organization.
+- **The connection is missing or not signed in**: give the numbered install steps from `connections.md` (same folder as this file).
+- **The connection works but this source is not readable** (403/404, "not found", empty): the signed-in account has no access. The BA signs in with an account that has access, or asks the owner to share the page, file or repo.
 - **Local file**: the path must exist on this computer and be inside a folder Claude may read.
 
 Never work around a missing permission (no scraping a login page, no asking for a password or token in chat).

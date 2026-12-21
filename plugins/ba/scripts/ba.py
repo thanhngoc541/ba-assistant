@@ -349,10 +349,72 @@ def cmd_config(a):
     out(cfg)
 
 
+NEEDS = {  # source type -> connection it depends on
+    "github": "github", "confluence": "atlassian", "gdoc": "google-drive",
+    "artifact": "artifacts",
+}
+
+
+def cmd_doctor(a):
+    """Check local tools and list the connections the library depends on."""
+    import shutil
+    checks = []
+
+    def add(name, ok, detail, fix=""):
+        checks.append({"name": name, "ok": ok, "detail": detail, "fix": fix})
+
+    v = sys.version_info
+    add("python", v >= (3, 8), f"Python {v.major}.{v.minor}.{v.micro}", "Install Python 3.8 or newer")
+    if shutil.which("git"):
+        add("git", True, run(["git", "--version"]))
+    else:
+        add("git", False, "not installed", "Install git (needed for GitHub repo sources)")
+    if shutil.which("gh"):
+        try:
+            who = run(["gh", "api", "user", "--jq", ".login"])
+            add("github-cli", True, f"signed in as {who}")
+        except Exception:
+            add("github-cli", False, "installed but not signed in", "Run: gh auth login")
+    else:
+        add("github-cli", False, "not installed",
+            "Optional: only needed for private repos (or use a GitHub connector). Install gh, then: gh auth login")
+    try:
+        os.makedirs(HOME, exist_ok=True)
+        probe = path(".write-test")
+        open(probe, "w").close()
+        os.remove(probe)
+        add("library-folder", True, HOME)
+    except OSError as e:
+        add("library-folder", False, f"{HOME}: {e}", "Set BA_HOME to a folder you can write to")
+
+    srcs = registry()["sources"]
+    cfg = load("config.json", {})
+    used = {}
+    for s in srcs:
+        conn = NEEDS.get(s["type"])
+        if conn:
+            used.setdefault(conn, []).append(s["id"])
+    if cfg.get("jira_project"):
+        used.setdefault("atlassian", []).append("(jira project " + cfg["jira_project"] + ")")
+    if cfg.get("slack_channel"):
+        used.setdefault("slack", []).append("(digest to " + cfg["slack_channel"] + ")")
+    if cfg.get("digest_time"):
+        used.setdefault("scheduled-tasks", []).append("(digest at " + cfg["digest_time"] + ")")
+    out({"home": HOME, "sources": len(srcs), "local_checks": checks,
+         "connections_in_use": used,
+         "connectors_to_verify": ["atlassian", "google-drive", "slack", "artifacts", "scheduled-tasks"],
+         "note": "Connectors cannot be checked from this script: verify each with one harmless read. "
+                 "Anything listed in connections_in_use that does not work is a blocker (show it as a failed item)."})
+
+
 def cmd_context(a):
     """Short summary for the SessionStart hook. Prints nothing when there are no sources."""
     srcs = registry()["sources"]
     if not srcs:
+        if not os.path.isdir(HOME):  # fresh install: point at setup once, until it has run
+            print("BA Assistant plugin is installed but not set up yet. If the user asks about BA work, "
+                  "documents, Jira tickets or the daily digest, suggest running /ba:setup first "
+                  "(it checks connections and explains how to install the missing ones).")
         return
     cfg = load("config.json", {})
     print(f"BA Assistant: {len(srcs)} reference source(s) registered in {HOME}. "
@@ -416,6 +478,9 @@ def main():
     s = sub.add_parser("config", help="show or set settings: config [key=value ...]")
     s.add_argument("pairs", nargs="*")
     s.set_defaults(fn=cmd_config)
+
+    s = sub.add_parser("doctor", help="check local tools and which connections the library needs")
+    s.set_defaults(fn=cmd_doctor)
 
     s = sub.add_parser("context", help="summary for the session-start hook")
     s.set_defaults(fn=cmd_context)

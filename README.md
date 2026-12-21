@@ -4,23 +4,55 @@ Give Claude your project's documents once, and use them for everything a BA does
 
 ## Install
 
-In Claude Code (terminal or desktop app):
+Tiếng Việt: [docs/INSTALL.vi.md](docs/INSTALL.vi.md)
+
+**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal), Python 3.8+ and git. On macOS `xcode-select --install` gives you both Python and git.
+
+**2. Install the plugin.** Type these two lines in Claude Code, one after the other:
 
 ```
 /plugin marketplace add thanhngoc541/ba-assistant
 /plugin install ba@ba-assistant
 ```
 
-Then run `/ba:setup`. It checks which connections work and walks you through the rest.
+Start a new session (or run `/reload-plugins`) so the commands appear.
 
-Requirements: Python 3 and git. Everything else is optional and only needed for the features that use it:
+**3. Run `/ba:setup`.** It prints a checklist of what works and what is missing, with the steps to install each missing connection, and re-checks after you fix one:
 
-| For | You need |
-|---|---|
-| GitHub repo sources | `gh auth login`, or the GitHub connector |
-| Confluence sources, Jira tickets, the digest | the Atlassian connector |
-| Google Docs sources | the Google Drive connector |
-| The Slack digest | the Slack connector |
+```
+✅ Python 3.12
+✅ git
+❌ GitHub access: not signed in      → needed for private repos
+✅ Atlassian: site acme.atlassian.net
+⚠️ Google Drive: not connected       → only needed for Google Docs sources
+❌ Slack: not connected              → needed for the daily digest
+```
+
+**4. Add your first document:** `/ba:add-source <link or path>`. If that document needs a connection you do not have yet, the plugin stops, tells you which one, and gives you the install steps before adding it.
+
+### Connections
+
+Only Python and git are required. Each of the others is needed only for the features that use it:
+
+| Connection | Needed for | How to install |
+|---|---|---|
+| GitHub | private repo sources | `gh auth login` (GitHub CLI), or `/plugin install github@claude-plugins-official`, or the GitHub connector |
+| Atlassian | Confluence sources, Jira tickets, the digest | Claude app: Settings → Connectors → Atlassian. Terminal: `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
+| Google Drive | Google Docs / Sheets / Slides sources | Settings → Connectors → Google Drive |
+| Slack | the daily digest | Settings → Connectors → Slack |
+| Artifacts | Claude artifact sources | built into the Claude apps |
+| Scheduled tasks | the 8:00 digest | built into the desktop app; `/schedule` in Claude Code |
+
+Full steps for every connection, including Windows and what to do when your organization manages connectors: [plugins/ba/references/connections.md](plugins/ba/references/connections.md). Run `/ba:setup check` at any time to see the checklist again.
+
+### Update or remove
+
+```
+/plugin marketplace update ba-assistant
+/plugin uninstall ba@ba-assistant
+```
+
+Your library in `~/.ba-assistant` is kept when the plugin is removed.
 
 ## Commands
 

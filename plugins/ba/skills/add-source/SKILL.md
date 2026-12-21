@@ -16,22 +16,48 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` first: it says how to re
 
 1. **Classify.** `BA detect "<location>"`.
 
-2. **Prove access.** Read real content from the source with the method for its type. Access is proven only by content you actually read in this session.
-   - If it fails, stop for this source: do not register it. Tell the BA what failed and the one step that fixes it (from `source-types.md`), and offer to retry after they have done it.
-   - A source that needs a connector that is not connected is a failure, not a reason to guess the content.
+2. **Check the connection this type needs**, before trying to read:
 
-3. **Register.**
+   | Type | Needs |
+   |---|---|
+   | `file`, `folder`, public `url` | nothing extra |
+   | `github` | git; for a private repo also the GitHub CLI signed in, or a GitHub connector |
+   | `confluence` | the Atlassian connector |
+   | `gdoc` | the Google Drive / Docs connector |
+   | `artifact` | an artifact read tool |
+   | `other` (Notion, SharePoint, Figma...) | that tool's connector |
+
+   If it is missing or not signed in, do not register the source. Tell the BA, in this shape, using the install steps from `${CLAUDE_PLUGIN_ROOT}/references/connections.md` for the app they are using:
+
+   ```
+   I can't read this yet: <type> sources need <connection>, and it is <not installed / not signed in / has no access to this page>.
+
+   To fix it:
+   1. <step>
+   2. <step>
+   3. <step>
+
+   Tell me when that's done and I'll add the source. (Or: <fallback, e.g. export the page to Markdown/PDF and add the file>.)
+   ```
+
+   When the BA says it is done, re-check the connection and continue from here. If several sources were given, carry on with the ones that do not need the missing connection.
+
+3. **Prove access.** Read real content from the source with the method for its type. Access is proven only by content you actually read in this session.
+   - The connection can work and this one source still be unreadable (no permission on the page, file not shared, private repo under another account). Say which of the two it is, and give the fix for that: sign in with another account, ask the owner to share it, and so on.
+   - A source that cannot be read is never a reason to guess its content.
+
+4. **Register.**
    - `github`, `file`, `folder`, `url`: `BA add "<location>" --title "<title>" --purpose "<one line>"` (the script computes the fingerprint).
    - `confluence`, `gdoc`, `artifact`, `other`: add `--fingerprint "<version marker>"` taken from what you read (see the table in `source-types.md`).
    - Take the title from the source itself. Take the purpose from the BA's note, else write one from the content.
    - For `github`, then run `BA fetch <id>` so there is a local copy to read and search.
    - If the script says the source is already added, switch to `/ba:sync-sources <id>` instead.
 
-4. **Read it.** Follow "Large sources" in `source-types.md`: index first, then the parts that matter to a BA. For a source code repository, look for business behaviour (validation, status flows, permissions, calculations, API contracts), not code style.
+5. **Read it.** Follow "Large sources" in `source-types.md`: index first, then the parts that matter to a BA. For a source code repository, look for business behaviour (validation, status flows, permissions, calculations, API contracts), not code style.
 
-5. **Write the brief** to the `brief_path` the script returned, following `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
+6. **Write the brief** to the `brief_path` the script returned, following `${CLAUDE_PLUGIN_ROOT}/references/brief-template.md`. The "What to do with it" section is the point of this step: say concretely what this source is good for and what the BA should do next with it.
 
-6. **Report to the BA**, briefly:
+7. **Report to the BA**, briefly:
    - Added: title, type, id, and that access was verified (say how: e.g. "read page v12 through the Atlassian connector").
    - What it is, in two sentences.
    - What to do with it: three to five bullets from the brief.
