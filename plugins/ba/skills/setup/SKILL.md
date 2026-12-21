@@ -8,7 +8,7 @@ argument-hint: "[check | sync [interval] | sync off | digest | digest off]"
 
 Input: `$ARGUMENTS` (`check` = only the connection report; `sync [interval]` = only the automatic sync schedule; `sync off` = remove it; `digest` = only the daily digest schedule; `digest off` = remove the schedule; empty = everything).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
+`BA <operation>` names a library operation described in `${CLAUDE_PLUGIN_ROOT}/references/library.md`. There is no script: do each one yourself with your file tools and shell, as that file says. Do its "Before every BA task" steps first.
 
 Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
 
@@ -16,7 +16,7 @@ Customization: if `<BA home>/custom/instructions.md` exists, read it first and f
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/connections.md`: it holds the checklist, how to check each connection, and the install steps for each one.
 
-1. Run `BA doctor`. It checks Python, git, the GitHub CLI and the library folder, and lists `connections_in_use`: the connections that registered sources and saved settings depend on. If Python is not installed, run the same checks yourself ("BA doctor" in `${CLAUDE_PLUGIN_ROOT}/references/library.md`) and show Python as ⚠️ optional, never as ❌.
+1. Do `BA doctor` (see `${CLAUDE_PLUGIN_ROOT}/references/library.md`): check git, the GitHub CLI and that the library folder can be written to, and list the connections that registered sources and saved settings depend on. Python is not needed.
 2. Check each connector yourself with one harmless read (Atlassian, Google Drive, Slack, artifacts, scheduled tasks). A connector counts as working only if that read succeeds now.
 3. Show the BA the checklist in the format from `connections.md` (✅ working, ❌ missing and needed, ⚠️ not connected but not needed yet), with what each missing one is needed for.
 4. **For every ❌, give the numbered install steps** from `connections.md` for the app the BA is using (desktop/web app or terminal). For ⚠️ items, give one line and offer the steps if they want them.
@@ -76,7 +76,7 @@ Keeps the library current without the BA running `/ba:sync-sources` by hand.
 
 `sync off`: find the scheduled task created for the sync, confirm it is the right one, delete it, and clear `sync_schedule`, `sync_cron` and `sync_notify` (`BA config sync_schedule= sync_cron= sync_notify=`).
 
-Without any schedule, the library still protects itself: at the start of a session Claude is told which sources have not been checked for more than `sync_max_age_days` days (default 7; change with `BA config sync_max_age_days=<n>`), and `/ba:ask` re-checks a stale source before relying on it.
+Without any schedule, the library still protects itself: every BA skill first looks for sources that have not been checked for more than `sync_max_age_days` days (default 7; change with `BA config sync_max_age_days=<n>`), and `/ba:ask` re-checks a stale source before relying on it.
 
 ## 5. Finish
 

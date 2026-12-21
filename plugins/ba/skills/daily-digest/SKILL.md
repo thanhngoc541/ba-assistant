@@ -8,7 +8,7 @@ argument-hint: "[--post] [project key] [#channel]"
 
 Input: `$ARGUMENTS`
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
+`BA <operation>` names a library operation described in `${CLAUDE_PLUGIN_ROOT}/references/library.md`. There is no script: do each one yourself with your file tools and shell, as that file says. Do its "Before every BA task" steps first.
 
 Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
 

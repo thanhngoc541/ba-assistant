@@ -8,7 +8,7 @@ argument-hint: "[source id | all] [--auto]"
 
 Input: `$ARGUMENTS` (a source id, or nothing / `all` for every source; `--auto` when run by the schedule created in `/ba:setup sync`).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
+`BA <operation>` names a library operation described in `${CLAUDE_PLUGIN_ROOT}/references/library.md`. There is no script: do each one yourself with your file tools and shell, as that file says. Do its "Before every BA task" steps first.
 
 Customization: if `<BA home>/custom/instructions.md` exists, read it first and follow it. A file in `<BA home>/custom/` with the same name as a built-in template replaces it, and settings from `BA config` (such as `language`) apply. Details and limits: `${CLAUDE_PLUGIN_ROOT}/references/customization.md`.
 
@@ -18,7 +18,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/references/source-types.md` for how each type is rea
 
 1. **Detect changes.** `BA check <id|all>`. Each result has a `status`:
    - `unchanged`: nothing to do.
-   - `changed`: the script saw a new fingerprint (`new`).
+   - `changed`: the fingerprint computed now (`new`) differs from the stored one (`old`).
    - `manual` (Confluence, Google Docs, artifacts, other): read the source's current version marker through its connector and compare it with `old` yourself. Read only the metadata/version first; fetch the full content only if it differs.
    - `error`: the source could not be reached. Report why and the fix; keep the old brief and say it may be stale. Do not delete the source.
 

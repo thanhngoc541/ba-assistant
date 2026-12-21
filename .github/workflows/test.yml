@@ -6,21 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
-  script:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: ubuntu-latest, python: "3.10" }
-          - { os: ubuntu-latest, python: "3.13" }
-          - { os: macos-latest, python: "3.12" }
-          - { os: windows-latest, python: "3.12" }
-    runs-on: ${{ matrix.os }}
+  plugin:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - run: python -m unittest discover -s tests -v
       - name: Manifests are valid JSON
-        run: python -c "import json,glob; [json.load(open(f, encoding='utf-8')) for f in ['.claude-plugin/marketplace.json', 'plugins/ba/.claude-plugin/plugin.json', 'plugins/ba/hooks/hooks.json']]"
+        run: |
+          for f in .claude-plugin/marketplace.json plugins/ba/.claude-plugin/plugin.json; do
+            jq empty "$f" || exit 1
+          done
+      - name: Plugin holds only skills, references and metadata
+        # The Anthropic directory accepts no scripts or hooks from unverified organizations.
+        run: |
+          bad=$(find plugins/ba -type f ! -name '*.md' ! -path 'plugins/ba/.claude-plugin/plugin.json' ! -path 'plugins/ba/.claude-plugin/icon.png')
+          if [ -n "$bad" ]; then echo "Files not allowed in the plugin:"; echo "$bad"; exit 1; fi
+      - name: Every skill has a name and description
+        run: |
+          for f in plugins/ba/skills/*/SKILL.md; do
+            head -5 "$f" | grep -q '^name: ' && head -5 "$f" | grep -q '^description: ' || { echo "Bad front matter: $f"; exit 1; }
+          done

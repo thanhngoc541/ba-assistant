@@ -1,14 +1,14 @@
 # Source types: how to reach, read and fingerprint each one
 
-`BA` below means the helper script, `python3 "<plugin root>/scripts/ba.py"` (or `python`); without Python, do the same by hand as described in `library.md`. Run `BA detect "<link or path>"` to classify a location.
+`BA <operation>` below is a library operation from `library.md`, done with your own tools. `BA detect "<link or path>"` classifies a location.
 
 A source only counts as accessible when you have actually read real content from it in this session. A page title, a login screen, a 403/404 or an empty result is not access.
 
 | Type | Looks like | How to read it | Fingerprint (version marker) |
 |---|---|---|---|
-| `github` | `github.com/owner/repo`, `owner/repo`, optionally `/tree/<branch>/<folder>` | `BA fetch <id>` makes a local copy under the BA home `cache/<id>` folder; read and search it with normal file tools. Before it is registered, test access with `gh repo view owner/repo` or `git ls-remote https://github.com/owner/repo.git HEAD`. | Commit SHA, computed by the script |
-| `file` / `folder` | a path on this computer (`.md`, `.txt`, `.pdf`, `.docx`, a docs folder) | Read it directly | sha256 of the content, computed by the script |
-| `url` | any other public `https://` page or raw `.md` | Fetch the page (web fetch tool) | sha256 of the response, computed by the script |
+| `github` | `github.com/owner/repo`, `owner/repo`, optionally `/tree/<branch>/<folder>` | `BA fetch <id>` makes a local copy under the BA home `cache/<id>` folder; read and search it with normal file tools. Before it is registered, test access with `gh repo view owner/repo` or `git ls-remote https://github.com/owner/repo.git HEAD`. | Commit SHA (see `library.md`) |
+| `file` / `folder` | a path on this computer (`.md`, `.txt`, `.pdf`, `.docx`, a docs folder) | Read it directly | `sha256:` of the file, `tree:` hash of a folder (see `library.md`) |
+| `url` | any other public `https://` page or raw `.md` | Fetch the page (web fetch tool) | `sha256:` of the response (see `library.md`) |
 | `confluence` | `*.atlassian.net/wiki/...` | Atlassian connector: get the page by id (the `page_id` from `detect`), and its child pages when the BA wants the whole tree | **You supply it**: the page version number, e.g. `v12`. For a tree: `v<highest version>-n<page count>` |
 | `gdoc` | `docs.google.com/document|spreadsheets|presentation/d/...` | Google Drive / Google Docs connector, by document id | **You supply it**: `modifiedTime`, or `sha256:` of the text when no modified time is returned |
 | `artifact` | `claude.ai/.../artifact/...` | Artifacts tool (`read_artifact`) | **You supply it**: the artifact version id |

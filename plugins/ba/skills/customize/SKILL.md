@@ -8,7 +8,7 @@ argument-hint: "[what to change | reset <item>]"
 
 Input: `$ARGUMENTS` (what to change, in the BA's words; `reset <item>`; or empty to see the current state).
 
-`BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
+`BA <operation>` names a library operation described in `${CLAUDE_PLUGIN_ROOT}/references/library.md`. There is no script: do each one yourself with your file tools and shell, as that file says. Do its "Before every BA task" steps first.
 
 Read `${CLAUDE_PLUGIN_ROOT}/references/customization.md`: it lists every custom file and setting, how they are applied, and what cannot be customized.
 
