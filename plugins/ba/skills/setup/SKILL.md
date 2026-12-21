@@ -1,12 +1,12 @@
 ---
 name: setup
-description: Set up or check the BA Assistant - verify which connections work (GitHub, Jira/Confluence, Google Drive, Slack, artifacts), choose the default Jira project and Slack channel, and schedule the daily Jira digest to Slack at 8:00. Use on first install, when the BA says "set up BA assistant", "connect Jira/Slack", "schedule the daily summary", "change the digest time or channel", or when another BA skill reports a missing connection.
-argument-hint: "[check | digest | digest off]"
+description: Set up or check the BA Assistant - verify which connections work (GitHub, Jira/Confluence, Google Drive, Slack, artifacts), choose the default Jira project and Slack channel, schedule automatic syncing of the library (hourly, daily, weekly...), and schedule the daily Jira digest to Slack at 8:00. Use on first install, when the BA says "set up BA assistant", "connect Jira/Slack", "schedule the daily summary", "sync automatically", "auto sync every N hours", "change the digest time or channel", or when another BA skill reports a missing connection.
+argument-hint: "[check | sync [interval] | sync off | digest | digest off]"
 ---
 
 # Set up the BA Assistant
 
-Input: `$ARGUMENTS` (`check` = only the connection report; `digest` = only the daily digest schedule; `digest off` = remove the schedule; empty = everything).
+Input: `$ARGUMENTS` (`check` = only the connection report; `sync [interval]` = only the automatic sync schedule; `sync off` = remove it; `digest` = only the daily digest schedule; `digest off` = remove the schedule; empty = everything).
 
 `BA` means: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/ba.py"` (if `python3` is not found, `python`). Python is optional: if neither runs, do the same operation by hand as described in `${CLAUDE_PLUGIN_ROOT}/references/library.md` and carry on.
 
@@ -51,6 +51,31 @@ Only when Jira and Slack both work and a project and channel are set. Otherwise 
 
 `digest off`: find the scheduled task created for the digest, confirm it is the right one, delete it, and clear `digest_time`.
 
-## 4. Finish
+## 4. Automatic sync of the library
+
+Keeps the library current without the BA running `/ba:sync-sources` by hand.
+
+1. Ask how often, unless the argument already says (e.g. `sync 6h`, `sync daily 07:30`). Offer these, with the first as the default:
+   - **Every weekday at 07:30** (cron `30 7 * * 1-5`): before the 8:00 digest, so the digest can mention document changes
+   - **Every 6 hours** (cron `0 */6 * * *`)
+   - **Every hour** (cron `0 * * * *`)
+   - **Weekly, Monday 07:30** (cron `30 7 * * 1`)
+   - a custom interval the BA names
+
+   Do not offer anything more frequent than hourly: every run reads sources and uses the BA's Claude usage, and documents rarely change faster. If asked for less than an hour, say so and suggest hourly.
+2. Ask whether to be told about changes: **Slack message when something changed** (needs Slack connected and `slack_channel` set; posts to that channel only), or **log only** (`<BA home>/sync-log.md`, also shown at the start of the next session). Default: log only.
+3. Create the schedule with the scheduling tool this app provides, with this prompt:
+
+   `Run /ba:sync-sources all --auto`
+
+   If no scheduling tool is available, give the BA the steps to create it themselves (desktop app: Scheduled → New task → the chosen time → prompt above; Claude Code: `/schedule`).
+4. Save: `BA config sync_schedule="<what was chosen, in words>" sync_cron="<cron>" sync_notify=<slack|log>`.
+5. Tell the BA the limits: a schedule on their computer runs only while the Claude app is open and the computer is awake (a missed run is simply skipped, and the next session reminds them if sources are stale); the scheduled session must be able to reach the same connectors (Atlassian, Google Drive...) or those sources are logged as "could not reach"; local files and folders can only be synced by a schedule running on the same computer.
+
+`sync off`: find the scheduled task created for the sync, confirm it is the right one, delete it, and clear `sync_schedule`, `sync_cron` and `sync_notify` (`BA config sync_schedule= sync_cron= sync_notify=`).
+
+Without any schedule, the library still protects itself: at the start of a session Claude is told which sources have not been checked for more than `sync_max_age_days` days (default 7; change with `BA config sync_max_age_days=<n>`), and `/ba:ask` re-checks a stale source before relying on it.
+
+## 5. Finish
 
 End with what works now and the next step, usually: `/ba:add-source <link or path>` for the first document.

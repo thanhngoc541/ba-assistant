@@ -3,7 +3,7 @@
 ## 1. Chuẩn bị
 
 - Claude Code: tab **Code** trong app Claude desktop, hoặc lệnh `claude` trong terminal.
-- git: chỉ cần khi thêm repo GitHub. macOS: `xcode-select --install`. Windows: `winget install Git.Git`.
+- git: cần để cài plugin (Claude Code tải plugin từ GitHub bằng git) và khi thêm repo GitHub. macOS: `xcode-select --install`. Windows: `winget install Git.Git`.
 - Python 3: **không bắt buộc**. Có Python thì một script nhỏ lo việc ghi sổ thư viện (nhanh và chặt chẽ hơn); không có thì Claude tự làm việc đó bằng công cụ đọc/ghi file của nó. Muốn cài trên Windows: `winget install Python.Python.3.12`, rồi mở lại app Claude.
 
 ## 2. Cài plugin
@@ -37,7 +37,7 @@ Xem lại checklist bất cứ lúc nào: `/ba:setup check`.
 
 ## 4. Các connection
 
-Không có gì bắt buộc để bắt đầu. Mỗi connection chỉ cần khi bạn dùng tính năng tương ứng.
+Ngoài git, không có gì bắt buộc để bắt đầu. Mỗi connection chỉ cần khi bạn dùng tính năng tương ứng.
 
 | Connection | Dùng cho | Cách cài |
 |---|---|---|
@@ -46,7 +46,7 @@ Không có gì bắt buộc để bắt đầu. Mỗi connection chỉ cần khi
 | Google Drive | Google Docs, Sheets, Slides | Thêm connector Google Drive (xem bên dưới). File phải được share cho tài khoản Google bạn đăng nhập |
 | Slack | Bản tin Jira buổi sáng | Thêm connector Slack (xem bên dưới), hoặc `/plugin install slack@claude-plugins-official`. Bạn phải là thành viên của channel nhận bản tin |
 | Artifacts | Artifact của Claude | Có sẵn trong app Claude |
-| Scheduled tasks | Lịch 8:00 | Có sẵn trong app desktop (app phải đang mở lúc 8:00), hoặc `/schedule` trong Claude Code |
+| Scheduled tasks | Tự động sync, lịch 8:00 | Có sẵn trong app desktop (app phải đang mở lúc 8:00), hoặc `/schedule` trong Claude Code |
 
 **Cách thêm connector trong app Claude:** trong khung chat bấm **+** → **Connectors** → **Manage connectors** (hoặc mở https://claude.ai/customize/connectors), bấm **+**, chọn connector cần dùng, rồi **Connect** và đăng nhập. Connector đã thêm vào tài khoản Claude cũng dùng được trong Claude Code khi đăng nhập cùng tài khoản.
 
@@ -66,7 +66,17 @@ Nếu tài liệu cần một connection bạn chưa có, plugin sẽ dừng l�
 
 Khi tài liệu thay đổi: `/ba:sync-sources`.
 
-## 6. Bản tin Jira lúc 8:00
+## 6. Tự động sync
+
+Chạy `/ba:setup sync` để đặt lịch tự kiểm tra thay đổi: mỗi ngày làm việc lúc 07:30 (mặc định), mỗi 6 giờ, mỗi giờ, mỗi tuần, hoặc chu kỳ bạn tự chọn. Có thể gõ thẳng, ví dụ `/ba:setup sync 6h`. Mỗi lần chạy, plugin đọc lại phần thay đổi, cập nhật bản tóm tắt và ghi kết quả vào `sync-log.md`; nếu muốn, nó gửi một tin Slack ngắn khi có thay đổi. Tắt: `/ba:setup sync off`.
+
+- Nhanh nhất là mỗi giờ, vì mỗi lần chạy đều tốn lượt dùng Claude của bạn.
+- Lịch chạy trên máy bạn chỉ hoạt động khi app Claude đang mở và máy không ngủ. Lần bị lỡ sẽ bị bỏ qua.
+- Không đặt lịch thì đầu mỗi phiên Claude vẫn được nhắc tài liệu nào đã hơn 7 ngày chưa kiểm tra.
+
+Các lệnh khác: `/ba:help` để xem tổng quan và gợi ý bước tiếp theo; `/ba:impact <thay đổi>` để xem một thay đổi ảnh hưởng tới rule, tài liệu và ticket nào.
+
+## 7. Bản tin Jira lúc 8:00
 
 Chạy `/ba:setup digest`. Plugin cho bạn xem bản tin mẫu, hỏi channel và giờ, rồi mới tạo lịch. Tắt: `/ba:setup digest off`.
 

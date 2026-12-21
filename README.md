@@ -6,7 +6,7 @@ Give Claude your project's documents once, and use them for everything a BA does
 
 Tiếng Việt: [docs/INSTALL.vi.md](docs/INSTALL.vi.md)
 
-**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal). git is needed only for GitHub repo sources. Python 3 is optional: with it a small helper script does the library bookkeeping; without it Claude does the same with its own file tools, a little slower.
+**1. Before you start.** You need Claude Code (the Code tab of the Claude desktop app, or `claude` in a terminal). git is needed to install the plugin (Claude Code downloads it from GitHub with git) and for GitHub repo sources. Python 3 is optional: with it a small helper script does the library bookkeeping; without it Claude does the same with its own file tools, a little slower.
 
 **2. Install the plugin.** Type these two lines in Claude Code, one after the other:
 
@@ -32,18 +32,18 @@ Start a new session (or run `/reload-plugins`) so the commands appear.
 
 ### Connections
 
-Nothing here is required to start. Each connection is needed only for the features that use it:
+Apart from git, nothing here is required to start. Each connection is needed only for the features that use it:
 
 | Connection | Needed for | How to install |
 |---|---|---|
-| git | GitHub repo sources | macOS: `xcode-select --install`. Windows: `winget install Git.Git` |
+| git | installing the plugin, GitHub repo sources | macOS: `xcode-select --install`. Windows: `winget install Git.Git` |
 | Python 3 (optional) | faster, stricter library bookkeeping | macOS: comes with `xcode-select --install`. Windows: `winget install Python.Python.3.12` |
 | GitHub | private repo sources | `gh auth login` (GitHub CLI), or `/plugin install github@claude-plugins-official`, or the GitHub connector |
 | Atlassian | Confluence sources, Jira tickets, the digest | Claude app: add the Atlassian connector (see below). Terminal: `/plugin install atlassian@claude-plugins-official`, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
 | Google Drive | Google Docs / Sheets / Slides sources | Claude app: add the Google Drive connector (see below) |
 | Slack | the daily digest | Claude app: add the Slack connector (see below), or `/plugin install slack@claude-plugins-official` |
 | Artifacts | Claude artifact sources | built into the Claude apps |
-| Scheduled tasks | the 8:00 digest | built into the desktop app; `/schedule` in Claude Code |
+| Scheduled tasks | automatic sync, the 8:00 digest | built into the desktop app; `/schedule` in Claude Code |
 
 **Adding a connector in the Claude app:** in a chat click **+** → **Connectors** → **Manage connectors** (or open https://claude.ai/customize/connectors), click **+**, choose the connector, then **Connect**, and sign in. Connectors added to your Claude account are also available in Claude Code when you are signed in with the same account. If your organization manages connectors, an admin adds it first under Organization settings → Connectors → Browse connectors.
 
@@ -62,7 +62,7 @@ Your library in `~/.ba-assistant` is kept when the plugin is removed.
 
 | Command | What it does |
 |---|---|
-| `/ba:setup` | Checks connections, sets the default Jira project and Slack channel, schedules the 8:00 digest |
+| `/ba:setup` | Checks connections, sets the default Jira project and Slack channel, schedules automatic sync and the 8:00 digest |
 | `/ba:add-source <link or path>` | Adds a document or reference, verifies Claude can read it, reads it, and writes a brief: what it is and what to do with it |
 | `/ba:sync-sources [id]` | Detects changes (new commits, new page version, edited doc), re-reads what changed, updates the brief, reports the impact |
 | `/ba:sources` | Lists the library, shows a brief, removes a source |
@@ -70,7 +70,9 @@ Your library in `~/.ba-assistant` is kept when the plugin is removed.
 | `/ba:draft-ticket <requirement>` | Analyses a requirement, asks what must be confirmed, drafts the ticket (rules, AC, test cases), then offers a **Create in Jira** button |
 | `/ba:check-ticket <KEY>` | Readiness review: enough data, AC, test cases, rules matching the documents; gives ready-to-paste fixes |
 | `/ba:check-rules <topic or KEY>` | Lists business rules, checks a ticket or scenario against them, finds conflicts between documents and with the code |
+| `/ba:impact <change>` | Impact analysis: which rules, documents, open tickets and code areas a change affects, and what to do about each |
 | `/ba:daily-digest` | Summarises yesterday's Jira changes and drafts or posts them to Slack |
+| `/ba:help` | Shows the state of your library and schedules, the commands, and a suggested next step |
 
 You can also just ask in plain words ("is WPB-123 ready?", "add this Confluence page as a reference"): Claude picks the matching skill.
 
@@ -98,6 +100,14 @@ A source is added only after Claude has actually read content from it. If it can
 - **Python is optional.** The helper script (`scripts/ba.py`) is used when Python is there. When it is not, Claude keeps the same files by hand, following [plugins/ba/references/library.md](plugins/ba/references/library.md).
 - **Every session.** A small hook tells Claude which sources exist, so it knows to use them without being reminded.
 - **Jira and Slack are never changed silently.** Tickets are created, commented on or updated only after you click or say yes for that specific ticket. The digest posts only to the channel you approved in setup.
+
+## Automatic sync
+
+`/ba:setup sync` schedules the library to check itself for changes: every weekday at 07:30 (the default), every 6 hours, every hour, weekly, or an interval you name. You can also give it directly, e.g. `/ba:setup sync 6h`. Each run re-reads what changed, updates the briefs and writes the result to `sync-log.md` in the library folder; optionally it posts a short Slack message when something changed. Turn it off with `/ba:setup sync off`.
+
+- Hourly is the most frequent option: every run uses your Claude usage.
+- A schedule on your computer runs only while the Claude app is open and the computer is awake. A missed run is skipped.
+- Without a schedule, Claude is still told at the start of each session which sources have not been checked for more than 7 days.
 
 ## Daily digest at 8:00
 
@@ -129,7 +139,7 @@ Any other amount: [paypal.me/claudePlugin](https://paypal.me/claudePlugin)
 
 Every rank gets the same plugin and the same support: the ranks are a thank-you, not a paywall. If you would like your name and rank in the supporters list, open an issue after your gift and say how you want to be shown.
 
-Issues and pull requests are welcome too, and they are free.
+Issues and pull requests are welcome too, and they are free. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.4.0
+- Automatic sync: `/ba:setup sync [interval]` schedules the library to check itself (weekdays 07:30 by default, down to hourly), with a log and an optional Slack note when something changed. `/ba:sync-sources --auto` is the unattended mode it runs.
+- Stale-source reminder at the start of a session (sources not checked for more than `sync_max_age_days`, default 7).
+- New `/ba:impact`: which rules, documents, tickets and code areas a change affects.
+- New `/ba:help`: state of the library and schedules, commands, next step.
+- Tests for the helper script, run on Linux, macOS and Windows.
+
+## 0.3.0
+- Python is optional. Without it, Claude keeps the library files by hand (see `plugins/ba/references/library.md`); the session-start hook falls back to `INDEX.md`. `python` is tried when `python3` is missing (Windows).
+
+## 0.2.1
+- Connector setup steps corrected against the official documentation; official `github`, `atlassian`, `slack` and `notion` plugins listed as install options.
+
+## 0.2.0
+- Install guide (English and Vietnamese), connection checklist in `/ba:setup`, and guided connection setup when `/ba:add-source` needs a connection that is missing.
+
+## 0.1.0
+- First release: reference library (GitHub, files, Confluence, Google Docs, artifacts, web pages), sync, Q&A with citations, ticket drafting with a Create in Jira button, ticket readiness and business-rule checks, daily Jira digest to Slack.

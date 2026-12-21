@@ -83,7 +83,7 @@ def save(name, data):
 def index_lines(srcs):
     lines = [f"BA Assistant: {len(srcs)} reference source(s) registered in {HOME}. "
              "For business/requirement questions, read the brief first, then the source itself "
-             "(skills: /ba:ask, /ba:draft-ticket, /ba:check-ticket, /ba:check-rules, /ba:sync-sources)."]
+             "(skills: /ba:ask, /ba:draft-ticket, /ba:check-ticket, /ba:check-rules, /ba:impact, /ba:sync-sources)."]
     for s in srcs[:30]:
         purpose = f" - {s['purpose']}" if s.get("purpose") else ""
         lines.append(f"- {s['id']} [{s['type']}] {s['title']}{purpose} (brief: {path(s['brief'])})")
@@ -425,6 +425,8 @@ def cmd_doctor(a):
         used.setdefault("slack", []).append("(digest to " + cfg["slack_channel"] + ")")
     if cfg.get("digest_time"):
         used.setdefault("scheduled-tasks", []).append("(digest at " + cfg["digest_time"] + ")")
+    if cfg.get("sync_schedule"):
+        used.setdefault("scheduled-tasks", []).append("(auto sync: " + cfg["sync_schedule"] + ")")
     out({"home": HOME, "sources": len(srcs), "local_checks": checks,
          "connections_in_use": used,
          "connectors_to_verify": ["atlassian", "google-drive", "slack", "artifacts", "scheduled-tasks"],
@@ -443,6 +445,20 @@ def cmd_context(a):
         return
     cfg = load("config.json", {})
     print("\n".join(index_lines(srcs)))
+    try:
+        max_age = float(cfg.get("sync_max_age_days", 7))
+    except ValueError:
+        max_age = 7
+    limit = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=max_age)
+    stale = [s["id"] for s in srcs
+             if s.get("checked_at", "") < limit.strftime("%Y-%m-%dT%H:%M:%SZ")]
+    if stale:
+        print(f"Stale: {len(stale)} source(s) not checked for changes in over {max_age:g} day(s) "
+              f"({', '.join(stale[:8])}{'...' if len(stale) > 8 else ''}). Before relying on them, "
+              "run /ba:sync-sources, and mention to the user that /ba:setup sync can automate this.")
+    if cfg.get("sync_schedule"):
+        print(f"Automatic sync: {cfg['sync_schedule']} (last run: {cfg.get('last_auto_sync', 'not yet')}; "
+              f"log: {path('sync-log.md')})")
     if cfg.get("jira_project"):
         print(f"Default Jira project: {cfg['jira_project']}")
 

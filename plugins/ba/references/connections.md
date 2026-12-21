@@ -15,7 +15,7 @@ Used by `/ba:setup` (full checklist) and `/ba:add-source` (the one connection a 
 | 5 | Google Drive / Docs | Google Docs, Sheets, Slides sources | For Google sources | a Drive/Docs connector tool is available and can read one file's metadata |
 | 6 | Slack | the daily digest | For the digest | look up the target channel |
 | 7 | Artifacts | Claude artifact sources | For artifact sources | an artifact read tool is available |
-| 8 | Scheduled tasks | the 8:00 digest | For the schedule | a scheduled-task tool is available |
+| 8 | Scheduled tasks | automatic sync, the 8:00 digest | For the schedules | a scheduled-task tool is available |
 
 Show the result to the BA as a checklist, one line each:
 

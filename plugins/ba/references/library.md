@@ -26,7 +26,8 @@ First match wins:
 <BA home>/
   sources.json     the registry
   INDEX.md         one line per source; read at session start. Rewrite it whenever sources.json changes
-  config.json      flat key/value settings: jira_site, jira_project, slack_channel, digest_time, ...
+  config.json      flat key/value settings: jira_site, jira_project, slack_channel, digest_time, sync_schedule, sync_cron, sync_notify, sync_max_age_days, last_auto_sync, ...
+  sync-log.md      results of automatic sync runs, newest 30
   briefs/<id>.md   one brief per source
   cache/<id>/      local copy of a GitHub source
   drafts/, digests/
