@@ -37,11 +37,13 @@ Only Python and git are required. Each of the others is needed only for the feat
 | Connection | Needed for | How to install |
 |---|---|---|
 | GitHub | private repo sources | `gh auth login` (GitHub CLI), or `/plugin install github@claude-plugins-official`, or the GitHub connector |
-| Atlassian | Confluence sources, Jira tickets, the digest | Claude app: Settings → Connectors → Atlassian. Terminal: `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
-| Google Drive | Google Docs / Sheets / Slides sources | Settings → Connectors → Google Drive |
-| Slack | the daily digest | Settings → Connectors → Slack |
+| Atlassian | Confluence sources, Jira tickets, the digest | Claude app: add the Atlassian connector (see below). Terminal: `/plugin install atlassian@claude-plugins-official`, or `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in |
+| Google Drive | Google Docs / Sheets / Slides sources | Claude app: add the Google Drive connector (see below) |
+| Slack | the daily digest | Claude app: add the Slack connector (see below), or `/plugin install slack@claude-plugins-official` |
 | Artifacts | Claude artifact sources | built into the Claude apps |
 | Scheduled tasks | the 8:00 digest | built into the desktop app; `/schedule` in Claude Code |
+
+**Adding a connector in the Claude app:** in a chat click **+** → **Connectors** → **Manage connectors** (or open https://claude.ai/customize/connectors), click **+**, choose the connector, then **Connect**, and sign in. Connectors added to your Claude account are also available in Claude Code when you are signed in with the same account. If your organization manages connectors, an admin adds it first under Organization settings → Connectors → Browse connectors.
 
 Full steps for every connection, including Windows and what to do when your organization manages connectors: [plugins/ba/references/connections.md](plugins/ba/references/connections.md). Run `/ba:setup check` at any time to see the checklist again.
 

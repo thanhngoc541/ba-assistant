@@ -43,13 +43,15 @@ Chỉ Python và git là bắt buộc. Những cái còn lại chỉ cần khi b
 | Connection | Dùng cho | Cách cài |
 |---|---|---|
 | GitHub | Repo private | Cài GitHub CLI (`brew install gh` hoặc `winget install GitHub.cli`), chạy `gh auth login`. Hoặc `/plugin install github@claude-plugins-official`, hoặc connector GitHub trong app Claude |
-| Atlassian (Jira + Confluence) | Trang Confluence, đọc/tạo ticket Jira, bản tin | App Claude: Settings → Connectors → Atlassian → Connect. Terminal: `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, mở lại Claude Code, gõ `/mcp` để đăng nhập |
-| Google Drive | Google Docs, Sheets, Slides | Settings → Connectors → Google Drive → Connect. File phải được share cho tài khoản Google bạn đăng nhập |
-| Slack | Bản tin Jira buổi sáng | Settings → Connectors → Slack → Connect. Bạn phải là thành viên của channel nhận bản tin |
+| Atlassian (Jira + Confluence) | Trang Confluence, đọc/tạo ticket Jira, bản tin | App Claude: thêm connector Atlassian (xem bên dưới). Terminal: `/plugin install atlassian@claude-plugins-official`, hoặc `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, mở lại Claude Code, gõ `/mcp` để đăng nhập |
+| Google Drive | Google Docs, Sheets, Slides | Thêm connector Google Drive (xem bên dưới). File phải được share cho tài khoản Google bạn đăng nhập |
+| Slack | Bản tin Jira buổi sáng | Thêm connector Slack (xem bên dưới), hoặc `/plugin install slack@claude-plugins-official`. Bạn phải là thành viên của channel nhận bản tin |
 | Artifacts | Artifact của Claude | Có sẵn trong app Claude |
 | Scheduled tasks | Lịch 8:00 | Có sẵn trong app desktop (app phải đang mở lúc 8:00), hoặc `/schedule` trong Claude Code |
 
-Bạn tự đăng nhập trong cửa sổ đăng nhập của từng dịch vụ. Plugin không bao giờ hỏi mật khẩu hay token trong chat. Nếu công ty quản lý connector, hãy nhờ admin Claude bật giúp.
+**Cách thêm connector trong app Claude:** trong khung chat bấm **+** → **Connectors** → **Manage connectors** (hoặc mở https://claude.ai/customize/connectors), bấm **+**, chọn connector cần dùng, rồi **Connect** và đăng nhập. Connector đã thêm vào tài khoản Claude cũng dùng được trong Claude Code khi đăng nhập cùng tài khoản.
+
+Bạn tự đăng nhập trong cửa sổ đăng nhập của từng dịch vụ. Plugin không bao giờ hỏi mật khẩu hay token trong chat. Nếu công ty quản lý connector, admin cần thêm trước ở Organization settings → Connectors → Browse connectors.
 
 Chi tiết đầy đủ (tiếng Anh): [plugins/ba/references/connections.md](../plugins/ba/references/connections.md)
 
