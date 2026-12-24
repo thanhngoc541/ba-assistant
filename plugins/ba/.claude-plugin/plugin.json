@@ -1,6 +1,6 @@
 {
   "name": "ba",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Business analyst assistant: a reference library Claude can read (GitHub repos, Markdown, Confluence, Google Docs, artifacts), change sync, Q&A with citations, Jira ticket drafting and readiness checks, business-rule checks, and a daily Jira digest to Slack.",
   "author": { "name": "thanhngoc541", "url": "https://github.com/thanhngoc541" },
   "homepage": "https://github.com/thanhngoc541/ba-assistant",

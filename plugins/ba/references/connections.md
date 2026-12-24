@@ -4,6 +4,8 @@ Used by `/ba:setup` (full checklist) and `/ba:add-source` (the one connection a 
 
 `BA doctor` (in `library.md`) checks the local tools (git, GitHub CLI, library folder) and lists which connections the registered sources depend on. The connectors themselves can only be checked by you: a connector is **Working** only if one harmless read through it succeeds in this session.
 
+Not on Claude Code (Codex, Gemini CLI, Antigravity, Grok Build)? Connections are MCP servers there: see `other-agents.md` in this folder.
+
 ## Checklist
 
 | # | Connection | Needed for | Required? | How to check |

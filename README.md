@@ -56,6 +56,45 @@ Full steps for every connection, including Windows and what to do when your orga
 
 Your library in `~/.ba-assistant` is kept when the plugin is removed.
 
+## Other agents: Codex, Gemini CLI, Antigravity, Grok Build
+
+The skills are plain [Agent Skills](https://agentskills.io), so they also work outside Claude Code. One command installs them, with Node 18 or newer:
+
+```bash
+npx github:thanhngoc541/ba-assistant
+```
+
+That puts the skills in `~/.agents/skills` (read by Codex, Gemini CLI and Grok Build) under names starting with `ba-`, and the guides next to them in `~/.agents/ba-assistant`.
+
+| Option | Effect |
+|---|---|
+| `--project [DIR]` | install into `DIR/.agents/skills` instead, to commit with a repository |
+| `--target gemini` | use `.gemini/skills` (Antigravity CLI's user-level folder) |
+| `--target grok` | use `.grok/skills` (Grok Build's project-level folder) |
+| `--dir PATH` | any other skills folder |
+| `--uninstall` | remove what was installed |
+| `--dry-run` | show what would be written |
+
+Without `npx`: clone this repository and run `node install.mjs` with the same options.
+
+Then start a new session and call a skill:
+
+| Agent | How |
+|---|---|
+| Codex | `$ba-setup`, or `/skills` |
+| Gemini CLI, Antigravity CLI | ask in words: "set up the BA assistant" |
+| Grok Build | `/ba-setup` |
+
+What differs from Claude Code:
+
+- **Connections are MCP servers** you add to your agent yourself. Jira and Confluence: Atlassian's remote server (`https://mcp.atlassian.com/v2/mcp`). Slack and Google Drive: the server your organisation provides; without one, add documents as exported files and read the digest in the session.
+- **No built-in schedules.** Automatic sync and the 8:00 digest need a job in your operating system's scheduler that starts your agent; the guide has the command for each agent.
+- **No reminder at session start, no buttons, no Claude artifacts.** The library, questions, ticket drafts and checks work the same.
+
+**How far this is tested:** the installer is covered by automated tests (valid skill files, no Claude-only syntax left, every referenced file present). The skills have been run by the author on Claude Code only; the commands for the other agents come from their documentation (December 2026). Reports from real use are welcome as issues.
+
+Full details: [other-agents.md](plugins/ba/references/other-agents.md).
+
 ## Commands
 
 | Command | What it does |

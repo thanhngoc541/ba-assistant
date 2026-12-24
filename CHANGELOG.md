@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- **Other agents.** `install.mjs` at the root of the repository (`npx github:thanhngoc541/ba-assistant`) installs the skills for Codex, Gemini CLI, Antigravity CLI and Grok Build as plain Agent Skills, with a guide on what differs there (connections are MCP servers, schedules use the operating system's scheduler). The plugin folder itself still holds only skills and references.
+
 ## 0.6.0
 - No scripts and no hooks: the plugin is now only skills and references, so it needs neither Python nor anything else besides git (for GitHub sources). Claude keeps the library files itself, as `plugins/ba/references/library.md` describes. Libraries made by earlier versions keep working; a folder source is re-read once on its first check because its fingerprint is now computed differently.
 - The session-start hook is gone: every BA skill now reads the library index, team instructions and settings first, and warns about stale sources.

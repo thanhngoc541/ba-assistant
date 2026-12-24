@@ -25,3 +25,5 @@ jobs:
           for f in plugins/ba/skills/*/SKILL.md; do
             head -5 "$f" | grep -q '^name: ' && head -5 "$f" | grep -q '^description: ' || { echo "Bad front matter: $f"; exit 1; }
           done
+      - name: Installer for other agents
+        run: node --test tests/install.test.mjs

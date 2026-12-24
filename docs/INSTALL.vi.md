@@ -87,6 +87,28 @@ Không tùy chỉnh được: plugin luôn hỏi bạn trước khi tạo/sửa 
 
 Chạy `/ba:setup digest`. Plugin cho bạn xem bản tin mẫu, hỏi channel và giờ, rồi mới tạo lịch. Tắt: `/ba:setup digest off`.
 
+## Dùng với Codex, Gemini CLI, Antigravity, Grok Build
+
+Các skill là Agent Skills chuẩn nên dùng được ngoài Claude Code. Cần Node 18 trở lên, rồi chạy một lệnh:
+
+```bash
+npx github:thanhngoc541/ba-assistant
+```
+
+Lệnh này chép skill vào `~/.agents/skills` (Codex, Gemini CLI và Grok Build đều đọc thư mục này) với tên bắt đầu bằng `ba-`. Thêm `--project` để cài vào repo hiện tại, `--target gemini` cho Antigravity CLI, `--uninstall` để gỡ.
+
+Mở phiên mới rồi gọi skill: Codex gõ `$ba-setup`; Grok Build gõ `/ba-setup`; Gemini CLI và Antigravity thì nói bằng lời ("set up the BA assistant").
+
+Khác với Claude Code:
+
+- **Kết nối là MCP server** bạn tự thêm vào agent. Jira và Confluence dùng server của Atlassian (`https://mcp.atlassian.com/v2/mcp`). Slack và Google Drive dùng server công ty bạn cung cấp; nếu không có thì thêm tài liệu dạng file xuất ra.
+- **Không có lịch tự động sẵn.** Tự động sync và bản tin 8:00 cần một job trong bộ lập lịch của hệ điều hành gọi agent; guide có lệnh cho từng agent.
+- **Không có nhắc đầu phiên, nút bấm và artifact của Claude.**
+
+Mức độ kiểm tra: lệnh cài có test tự động. Các skill mới chỉ được chạy trên Claude Code; lệnh cho agent khác lấy từ tài liệu của họ (tháng 12/2026).
+
+Chi tiết (tiếng Anh): [other-agents.md](../plugins/ba/references/other-agents.md)
+
 ## Cập nhật / gỡ
 
 ```
